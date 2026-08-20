@@ -1,0 +1,163 @@
+<view class="detail-page">
+
+  <!-- Hero Section -->
+  <view class="detail-hero">
+    <!-- Nav Bar -->
+    <view class="detail-nav" style="padding-top: {{statusBarHeight}}px;">
+      <view class="dnav-btn" bindtap="goBack">
+        <text class="dnav-icon">✕</text>
+      </view>
+      <view class="dnav-right">
+        <view class="dnav-btn" bindtap="goEdit">
+          <text class="dnav-icon">✏️</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Hero Content -->
+    <view class="detail-hero-content">
+      <!-- Emoji Icon -->
+      <view class="detail-emoji-wrap">
+        <text class="detail-emoji">{{asset.icon || '📦'}}</text>
+      </view>
+      <!-- Asset Name -->
+      <text class="detail-name">{{asset.name}}</text>
+      <!-- Daily Cost -->
+      <text class="detail-daily-cost">{{dailyCostText}}</text>
+      <!-- Subtitle: 总价/净价 + 服役天数 -->
+      <view class="detail-subtitle-row">
+        <text class="detail-subtitle">{{asset.status === 'sold' ? '净价' : '总价'}}: {{priceText}}  已服役 {{daysText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Cost Chart Section -->
+  <view class="cost-chart-section card">
+    <view class="ccs-header">
+      <text class="ccs-title">日均成本</text>
+    </view>
+    <view class="chart-container" id="chartContainer">
+      <canvas type="2d" id="costChart" class="cost-canvas" bindtouchstart="onChartTouch" bindtouchmove="onChartTouch"></canvas>
+    </view>
+  </view>
+
+  <!-- Target Progress Card -->
+  <view class="progress-section card" wx:if="{{showTarget}}">
+    <view class="ccs-header">
+      <text class="ccs-title">目标成本</text>
+    </view>
+    <view class="ps-header-row">
+      <view class="ps-header-item">
+        <text class="ps-hl">当前成本</text>
+        <text class="ps-hv">{{currentDailyText}}</text>
+      </view>
+      <view class="ps-header-item ps-header-center">
+        <text class="ps-hl">进度</text>
+        <text class="ps-hv">{{progressPct}}%</text>
+      </view>
+      <view class="ps-header-item">
+        <text class="ps-hl">目标成本</text>
+        <text class="ps-hv">{{targetDailyText}}</text>
+      </view>
+    </view>
+    <view class="progress-bar-wrap">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPct}}%;"></view>
+        <view class="progress-marker" style="left: {{progressPct}}%;"></view>
+      </view>
+    </view>
+    <view class="ps-estimate" wx:if="{{estDate}}">
+      <block wx:if="{{estDays > 0}}">
+        <text class="ps-est-text">预计达成: {{estDate}}</text>
+        <text class="ps-est-remain">还剩 {{estDaysText}}</text>
+      </block>
+      <block wx:else>
+        <text class="ps-est-text">已达成目标</text>
+      </block>
+    </view>
+  </view>
+
+  <!-- Accessories Section -->
+  <view class="accessories-section card" wx:if="{{accessories.length > 0}}">
+    <view class="accs-header">
+      <text class="accs-title">附属项</text>
+      <view class="accs-summary">
+        <text class="accs-daily-label">日均成本</text>
+        <text class="accs-daily-value">{{accDailyCostText}}</text>
+        <text class="accs-summary-divider">|</text>
+        <text class="accs-total-label">总价</text>
+        <text class="accs-total-value">{{accTotalPriceText}}</text>
+      </view>
+    </view>
+    <view class="accs-list">
+      <view class="accs-item" wx:for="{{accessories}}" wx:key="id" bindtap="editAccessory" data-index="{{index}}">
+        <view class="accs-item-icon-wrap">
+          <text class="accs-item-icon">{{item.icon || '📦'}}</text>
+        </view>
+        <view class="accs-item-body">
+          <view class="accs-item-top">
+            <text class="accs-item-name">{{item.name}}</text>
+            <view class="accs-item-status {{item.status === 'active' ? 'active' : item.status === 'retired' ? 'retired' : 'sold'}}">
+              <view class="accs-status-dot"></view>
+              <text class="accs-status-text">{{item.status === 'active' ? '服役中' : item.status === 'retired' ? '已退役' : '已卖出'}}</text>
+            </view>
+          </view>
+          <view class="accs-item-bottom">
+            <text class="accs-item-daily">{{item.dailyCostText}}/天</text>
+            <text class="accs-item-price">{{item.priceText}}</text>
+          </view>
+        </view>
+        <view class="accs-item-more" catchtap="accItemMore" data-index="{{index}}">
+          <text class="accs-more-icon">···</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Info Card -->
+  <view class="info-card card">
+    <view class="info-row">
+      <text class="info-label">价格</text>
+      <text class="info-value">{{originalPriceText}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">类别</text>
+      <text class="info-value">{{asset.cat || '未分类'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">购买日期</text>
+      <text class="info-value">{{purchaseDateCN}}</text>
+    </view>
+    <view class="info-row" wx:if="{{asset.notes}}">
+      <text class="info-label">备注</text>
+      <text class="info-value info-value-note">{{asset.notes}}</text>
+    </view>
+    <!-- Sold Info -->
+    <view class="info-divider" wx:if="{{asset.status === 'sold'}}"></view>
+    <view class="info-row" wx:if="{{asset.status === 'sold' && asset.soldPrice}}">
+      <text class="info-label">卖出价格</text>
+      <text class="info-value">{{soldPriceText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{asset.status === 'sold' && asset.soldDate}}">
+      <text class="info-label">卖出日期</text>
+      <text class="info-value">{{soldDateText}}</text>
+    </view>
+    <!-- Retired Info -->
+    <view class="info-divider" wx:if="{{asset.status === 'retired'}}"></view>
+    <view class="info-row" wx:if="{{asset.status === 'retired' && asset.retiredDate}}">
+      <text class="info-label">退役日期</text>
+      <text class="info-value">{{retiredDateText}}</text>
+    </view>
+  </view>
+
+  <!-- Bottom Spacer -->
+  <view class="detail-bottom-spacer"></view>
+
+  <!-- Action Bar -->
+  <view class="detail-action-bar safe-bottom">
+    <view class="dab-item dab-delete" bindtap="deleteAsset">
+      <text class="dab-icon">🗑️</text>
+      <text class="dab-label">删除</text>
+    </view>
+  </view>
+</view>

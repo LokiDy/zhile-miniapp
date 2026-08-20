@@ -1,0 +1,152 @@
+<view class="page-home">
+  <!-- Summary Card -->
+  <view class="summary-card">
+    <view class="summary-header">
+      <text class="sh-title">资产总览</text>
+      <view class="sh-badge">
+        <text class="sh-badge-num">{{summary.filteredCount}}</text>
+        <text class="sh-badge-sep">/</text>
+        <text class="sh-badge-total">{{summary.totalCount}}</text>
+      </view>
+    </view>
+    <view class="summary-metrics">
+      <view class="summary-metric">
+        <text class="sm-label">总资产</text>
+        <text class="sm-value">{{summary.totalValueText}}</text>
+      </view>
+      <view class="summary-metric">
+        <text class="sm-label">日均成本</text>
+        <text class="sm-value">{{summary.totalDailyText}}</text>
+      </view>
+    </view>
+    <!-- 状态分布：单条进度条内分段 -->
+    <view class="status-bar-wrap">
+      <view class="status-bar">
+        <view class="sb-segment sb-active" wx:if="{{summary.active > 0}}" style="width:{{activePct}}%"></view>
+        <view class="sb-segment sb-retired" wx:if="{{summary.retired > 0}}" style="width:{{retiredPct}}%"></view>
+        <view class="sb-segment sb-sold" wx:if="{{summary.sold > 0}}" style="width:{{soldPct}}%"></view>
+      </view>
+      <view class="status-legend">
+        <view class="sleg-item">
+          <view class="sleg-dot sleg-dot-active"></view>
+          <text class="sleg-text">服役中 {{summary.active}}</text>
+        </view>
+        <view class="sleg-item">
+          <view class="sleg-dot sleg-dot-retired"></view>
+          <text class="sleg-text">已退役 {{summary.retired}}</text>
+        </view>
+        <view class="sleg-item">
+          <view class="sleg-dot sleg-dot-sold"></view>
+          <text class="sleg-text">已卖出 {{summary.sold}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Category Tabs -->
+  <scroll-view class="cat-tabs" scroll-x enable-flex>
+    <view class="cat-tab {{currentCat === 'all' ? 'active' : ''}}" bindtap="selectCat" data-cat="all">全部</view>
+    <view class="cat-tab {{currentCat === item.name ? 'active' : ''}}" wx:for="{{categories}}" wx:key="name" bindtap="selectCat" data-cat="{{item.name}}">{{item.name}}</view>
+    <view class="cat-tab {{currentCat === '未分类' ? 'active' : ''}}" bindtap="selectCat" data-cat="未分类">未分类</view>
+  </scroll-view>
+
+  <!-- Status Pills -->
+  <view class="status-filter-row">
+    <scroll-view class="status-pills" scroll-x enable-flex>
+      <view class="status-pill {{currentStatus === 'all' ? 'active' : ''}}" bindtap="selectStatus" data-status="all">全部</view>
+      <view class="status-pill {{currentStatus === 'active' ? 'active' : ''}}" bindtap="selectStatus" data-status="active">服役中</view>
+      <view class="status-pill {{currentStatus === 'retired' ? 'active' : ''}}" bindtap="selectStatus" data-status="retired">已退役</view>
+      <view class="status-pill {{currentStatus === 'sold' ? 'active' : ''}}" bindtap="selectStatus" data-status="sold">已卖出</view>
+    </scroll-view>
+    <view class="filter-icons">
+      <view class="filter-icon-btn" bindtap="showSort">
+        <text class="sort-icon">↕</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Asset Grid -->
+  <view class="asset-grid" wx:if="{{filteredAssets.length > 0}}">
+    <view class="asset-card {{item.showProgress ? 'has-progress' : ''}}" wx:for="{{filteredAssets}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <!-- 顶部：左图标 + 右状态 -->
+      <view class="ac-header">
+        <view class="ac-icon-wrap">
+          <view class="ac-icon">
+            <text class="ac-emoji">{{item.icon || '📦'}}</text>
+          </view>
+        </view>
+        <view class="ac-status">
+          <view class="ac-status-dot dot-{{item.status}}"></view>
+          <text class="ac-status-text">{{item.statusText}}</text>
+        </view>
+      </view>
+      <!-- 名称 -->
+      <text class="ac-name">{{item.name}}</text>
+      <!-- 价格 + 天数 -->
+      <view class="ac-info-row">
+        <text class="ac-price">{{item.priceText}}</text>
+        <text class="ac-days">{{item.daysText}}</text>
+      </view>
+      <!-- 日均成本 -->
+      <text class="ac-daily">{{item.dailyText}}</text>
+      <!-- 目标进度 -->
+      <view class="ac-progress" wx:if="{{item.showProgress}}">
+        <view class="ac-progress-track">
+          <view class="ac-progress-fill" style="width: {{item.progressPct || 0}}%;"></view>
+        </view>
+        <text class="ac-progress-label" wx:if="{{item.estDaysText && item.estDaysText !== '已达标'}}">还剩 {{item.estDaysText}}</text>
+        <text class="ac-progress-label" wx:if="{{item.estDaysText === '已达标'}}">已达成目标</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view class="empty-state" wx:if="{{filteredAssets.length === 0}}">
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">还没有添加任何物品</text>
+    <view class="btn btn-primary empty-btn" bindtap="goAdd">
+      <text>添加第一个物品</text>
+    </view>
+  </view>
+
+  <!-- Sort Popup -->
+  <view class="sort-overlay {{showSortPanel ? 'show' : ''}}" bindtap="hideSort"></view>
+  <view class="sort-panel {{showSortPanel ? 'show' : ''}}">
+    <view class="sort-panel-header">
+      <text class="sort-panel-title">排序方式</text>
+      <view class="sort-panel-close" bindtap="hideSort">
+        <text>✕</text>
+      </view>
+    </view>
+
+    <view class="sort-panel-section">
+      <text class="sort-panel-label">排序依据</text>
+      <view class="sort-options">
+        <view class="sort-opt {{sortField === 'createdAt' ? 'active' : ''}}" bindtap="selectSortField" data-field="createdAt">添加时间</view>
+        <view class="sort-opt {{sortField === 'date' ? 'active' : ''}}" bindtap="selectSortField" data-field="date">购买时间</view>
+        <view class="sort-opt {{sortField === 'days' ? 'active' : ''}}" bindtap="selectSortField" data-field="days">服役时长</view>
+        <view class="sort-opt {{sortField === 'price' ? 'active' : ''}}" bindtap="selectSortField" data-field="price">物品价值</view>
+        <view class="sort-opt {{sortField === 'dailyCost' ? 'active' : ''}}" bindtap="selectSortField" data-field="dailyCost">日均成本</view>
+        <view class="sort-opt {{sortField === 'status' ? 'active' : ''}}" bindtap="selectSortField" data-field="status">状态</view>
+      </view>
+    </view>
+
+    <view class="sort-panel-section">
+      <text class="sort-panel-label">排列顺序</text>
+      <view class="sort-order-row">
+        <view class="sort-order-opt {{sortOrder === 'desc' ? 'active' : ''}}" bindtap="selectSortOrder" data-order="desc">从大到小 ↓</view>
+        <view class="sort-order-opt {{sortOrder === 'asc' ? 'active' : ''}}" bindtap="selectSortOrder" data-order="asc">从小到大 ↑</view>
+      </view>
+    </view>
+
+    <view class="sort-panel-confirm" bindtap="confirmSort">
+      <text>确定</text>
+    </view>
+  </view>
+
+  <!-- 浮动添加按钮 -->
+  <view class="fab-add safe-bottom" bindtap="goAdd">
+    <view class="fab-icon"></view>
+    <text class="fab-text">添加物品</text>
+  </view>
+</view>

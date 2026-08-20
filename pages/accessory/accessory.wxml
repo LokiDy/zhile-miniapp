@@ -1,0 +1,116 @@
+<view class="page-accessory">
+  <!-- 顶部导航栏 -->
+  <view class="acc-header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="acc-header-bar">
+      <view class="acc-close-btn" bindtap="goBack">
+        <text class="acc-close-icon">✕</text>
+      </view>
+      <text class="acc-title">{{editId ? '编辑附加项' : '新增附加项'}}</text>
+      <view class="acc-save-btn" bindtap="saveAccessory">
+        <text class="acc-save-icon">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图标区域 -->
+  <view class="acc-icon-area">
+    <view class="acc-icon-cube" bindtap="showEmojiPicker">
+      <text class="acc-icon-emoji">{{icon || '📦'}}</text>
+    </view>
+    <view class="acc-change-icon" bindtap="showEmojiPicker">
+      <text class="acc-change-text">更换图标</text>
+    </view>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="acc-form">
+    <!-- 名称 -->
+    <view class="acc-form-row">
+      <text class="acc-form-icon">🏷️</text>
+      <input class="acc-form-input" placeholder="请输入附加物名称" placeholder-class="acc-placeholder" value="{{name}}" bindinput="onNameInput" />
+    </view>
+
+    <!-- 价格 -->
+    <view class="acc-form-row">
+      <text class="acc-form-icon">💰</text>
+      <view class="acc-price-wrap">
+        <text class="acc-price-prefix">¥</text>
+        <input class="acc-price-input" type="digit" placeholder="请输入附加物价格" placeholder-class="acc-placeholder" value="{{priceStr}}" bindinput="onPriceInput" />
+      </view>
+    </view>
+
+    <!-- 日期 -->
+    <view class="acc-form-row" bindtap="showDatePicker" data-field="date">
+      <text class="acc-form-icon">📅</text>
+      <view class="acc-form-value">
+        <text class="{{dateText ? 'acc-date-text' : 'acc-placeholder'}}">{{dateText || '请选择日期'}}</text>
+        <text class="acc-arrow">∨</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开关选项 -->
+  <view class="acc-toggles">
+    <view class="acc-toggle-row">
+      <text class="acc-toggle-label">已退役</text>
+      <switch class="acc-switch" checked="{{status === 'retired'}}" bindchange="onRetiredChange" color="#FF9800"/>
+    </view>
+    <view class="acc-toggle-row">
+      <text class="acc-toggle-label">已卖出</text>
+      <switch class="acc-switch" checked="{{status === 'sold'}}" bindchange="onSoldChange" color="#9E9E9E"/>
+    </view>
+    <view class="acc-toggle-row">
+      <text class="acc-toggle-label">不计入总价</text>
+      <switch class="acc-switch" checked="{{excludeTotal}}" bindchange="onExcludeTotalChange" color="#EF4444"/>
+    </view>
+  </view>
+
+  <!-- 卖出信息（条件显示） -->
+  <view class="acc-sold-section" wx:if="{{status === 'sold'}}">
+    <view class="acc-form-row">
+      <text class="acc-form-icon">🏷️</text>
+      <view class="acc-price-wrap">
+        <text class="acc-price-prefix">¥</text>
+        <input class="acc-price-input" type="digit" placeholder="卖出价格" placeholder-class="acc-placeholder" value="{{soldPriceStr}}" bindinput="onSoldPriceInput" />
+      </view>
+    </view>
+    <view class="acc-form-row" bindtap="showDatePicker" data-field="soldDate">
+      <text class="acc-form-icon">📅</text>
+      <view class="acc-form-value">
+        <text class="{{soldDateText ? 'acc-date-text' : 'acc-placeholder'}}">{{soldDateText || '卖出日期'}}</text>
+        <text class="acc-arrow">∨</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日均计算日期 -->
+  <view class="acc-date-mode">
+    <text class="acc-date-mode-label">📅 日均计算日期</text>
+    <view class="acc-date-mode-group">
+      <view class="acc-date-mode-opt {{dateMode === 'main' ? 'active' : ''}}" bindtap="selectDateMode" data-mode="main">
+        <text>主物品</text>
+      </view>
+      <view class="acc-date-mode-opt {{dateMode === 'self' ? 'active' : ''}}" bindtap="selectDateMode" data-mode="self">
+        <text>附加项</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="acc-bottom-spacer"></view>
+
+  <!-- 日期选择器弹窗 -->
+  <view class="date-picker-mask {{showDatePickerPopup ? 'show' : ''}}" bindtap="hideDatePicker"></view>
+  <view class="date-picker-popup {{showDatePickerPopup ? 'show' : ''}}">
+    <view class="date-picker-header">
+      <view class="dp-cancel-btn" bindtap="hideDatePicker">
+        <text class="dp-btn-text">取消</text>
+      </view>
+      <text class="dp-title">选择日期</text>
+      <view class="dp-confirm-btn" bindtap="confirmDatePicker">
+        <text class="dp-btn-text dp-confirm-text">确定</text>
+      </view>
+    </view>
+    <date-picker id="mainDatePicker" value="{{pickerDateValue}}" bindchange="onPickerDateChange" bindpickend="onPickerPickEnd"></date-picker>
+  </view>
+</view>

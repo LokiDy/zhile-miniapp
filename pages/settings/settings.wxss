@@ -1,0 +1,315 @@
+/* pages/settings/settings.wxss */
+
+/* ═══════════ 页面整体 ═══════════ */
+.settings-page {
+  padding-bottom: env(safe-area-inset-bottom);
+  min-height: 100vh;
+}
+
+/* ═══════════ Section 白色卡片 ═══════════ */
+.settings-section {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  padding: var(--sp1) 0;
+  margin: 0 var(--sp4) var(--sp4);
+  box-shadow: var(--sh-sm);
+}
+
+/* ═══════════ 菜单行 ═══════════ */
+.settings-menu-row {
+  display: flex;
+  align-items: center;
+  padding: var(--sp4) var(--sp5);
+  position: relative;
+}
+.smr-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-md);
+  margin-right: var(--sp3);
+  flex-shrink: 0;
+}
+.smr-icon-currency  { background: var(--orange-light); }
+.smr-icon-decimal   { background: var(--orange-light); }
+.smr-icon-separator { background: var(--blue-bg); }
+.smr-icon-version   { background: var(--purple-light); }
+.smr-icon-feedback  { background: var(--accent-light); }
+.smr-label {
+  flex: 1;
+  font-size: var(--fs-body);
+  color: var(--n900);
+  font-weight: 500;
+}
+.smr-value {
+  font-size: var(--fs-body);
+  color: var(--n400);
+  margin-right: var(--sp2);
+}
+.smr-arrow {
+  font-size: var(--fs-xl);
+  color: var(--n300);
+  line-height: 1;
+  font-weight: 300;
+}
+.settings-switch {
+  transform: scale(0.8);
+  flex-shrink: 0;
+}
+.settings-menu-divider {
+  height: 1px;
+  background: var(--n100);
+  margin: 0 var(--sp5);
+}
+
+/* ═══════════ 分类列表 ═══════════ */
+.settings-cat-list {
+  padding: 0 var(--sp5);
+}
+.settings-cat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp3) 0;
+  min-height: 48px;
+}
+.settings-cat-item + .settings-cat-item {
+  border-top: 1px solid var(--n100);
+}
+.sci-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.sci-emoji {
+  font-size: var(--fs-xl);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--n50);
+  border-radius: var(--r-sm);
+  margin-right: var(--sp3);
+  flex-shrink: 0;
+}
+.sci-name {
+  font-size: var(--fs-body);
+  color: var(--n900);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sci-count {
+  font-size: var(--fs-xs);
+  color: var(--n400);
+  margin-left: var(--sp2);
+  background: var(--n100);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+}
+
+/* 编辑/删除按钮 */
+.sci-btn-group {
+  display: flex;
+  gap: var(--sp2);
+  flex-shrink: 0;
+  margin-left: var(--sp3);
+}
+.sci-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sci-btn-icon {
+  font-size: var(--fs-caption);
+  line-height: 1;
+}
+.sci-btn-edit {
+  background: var(--n50);
+}
+.sci-btn-edit:active {
+  background: var(--n200);
+}
+.sci-btn-delete {
+  background: var(--red-bg);
+}
+.sci-btn-delete:active {
+  background: var(--red-bg-active);
+}
+.sci-btn-confirm {
+  background: var(--accent-light);
+}
+.sci-btn-confirm:active {
+  background: var(--accent-light-active);
+}
+.sci-btn-cancel {
+  background: var(--n100);
+}
+.sci-btn-cancel:active {
+  background: var(--n200);
+}
+
+/* 编辑模式输入框 */
+.sci-edit-row {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.sci-edit-input {
+  flex: 1;
+  height: 34px;
+  padding: 0 var(--sp3);
+  border-radius: var(--r-sm);
+  background: var(--n50);
+  font-size: var(--fs-body);
+  color: var(--n900);
+  margin-right: var(--sp3);
+}
+
+/* 添加分类 */
+.add-cat-trigger {
+  border-top: 1px dashed var(--n200);
+  margin-top: var(--sp1);
+  cursor: pointer;
+}
+.add-cat-emoji {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.add-cat-name {
+  color: var(--accent-dark);
+  font-weight: 500;
+}
+
+/* ═══════════ 添加分类内联表单 ═══════════ */
+.add-cat-form {
+  border-top: 1px solid var(--n200);
+  padding-top: var(--sp3);
+}
+.acf-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+}
+.acf-input {
+  flex: 1;
+  height: 42px;
+  padding: 0 var(--sp3);
+  border-radius: var(--r-sm);
+  background: var(--n50);
+  border: 1.5px solid transparent;
+  font-size: var(--fs-body);
+  color: var(--n900);
+  transition: border-color 0.2s;
+}
+.acf-input-focus {
+  border-color: var(--n400);
+  background: var(--card);
+}
+.acf-btn {
+  height: 42px;
+  padding: 0 var(--sp4);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.acf-btn-add {
+  background: var(--accent-dark);
+  color: var(--card);
+}
+.acf-btn-add:active {
+  opacity: 0.85;
+}
+
+/* ═══════════ 反馈弹窗 ═══════════ */
+.feedback-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 900;
+}
+.feedback-modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  max-width: 320px;
+  background: var(--card);
+  border-radius: var(--r-xl);
+  z-index: 1000;
+  overflow: hidden;
+  box-shadow: var(--sh-lg);
+}
+.feedback-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp5);
+  border-bottom: 1px solid var(--n100);
+}
+.feedback-modal-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--n900);
+}
+.feedback-modal-close {
+  font-size: var(--fs-lg);
+  color: var(--n400);
+  padding: var(--sp1);
+  line-height: 1;
+}
+.feedback-modal-body {
+  padding: var(--sp6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.feedback-qr-area {
+  margin-bottom: var(--sp5);
+  display: flex;
+  justify-content: center;
+}
+.feedback-qr-img {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--r-lg);
+  background: var(--n50);
+}
+.feedback-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp2);
+}
+.feedback-info-item {
+  font-size: var(--fs-label);
+  color: var(--n500);
+  text-align: center;
+}
+.feedback-info-contact {
+  font-size: var(--fs-body);
+  color: var(--n900);
+  font-weight: 500;
+}

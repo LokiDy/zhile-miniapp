@@ -1,0 +1,280 @@
+/* ═══════════ WISH PAGE ═══════════ */
+
+/* Summary Card */
+.wish-summary {
+  margin: var(--sp3) var(--sp4) var(--sp4);
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--r-xl);
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: var(--sp5) var(--sp6);
+  box-shadow: var(--sh-sm);
+}
+.ws-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ws-metric {
+  flex: 1;
+  text-align: center;
+}
+.ws-label {
+  font-size: var(--fs-xs);
+  color: var(--n400);
+  font-weight: 400;
+  margin-bottom: 2px;
+  display: block;
+}
+.ws-value {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--n900);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  display: block;
+}
+.ws-value-accent {
+  color: var(--accent);
+}
+.ws-divider-v {
+  width: 1px;
+  height: var(--sp8);
+  background: rgba(0,0,0,0.08);
+  margin: 0 var(--sp4);
+  flex-shrink: 0;
+}
+
+/* Add Wish Sheet (底部弹窗) */
+.add-wish-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0; right: 0;
+  z-index: 501;
+  background: var(--card);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.1);
+}
+.add-wish-sheet.show {
+  transform: translateY(0);
+}
+.awa-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--n200);
+  margin: var(--sp2) auto 0;
+}
+.awa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp4) var(--sp5) var(--sp3);
+}
+.awa-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--n900);
+}
+.awa-close {
+  width: var(--sp8);
+  height: var(--sp8);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--n400);
+  font-size: var(--fs-lg);
+}
+.awa-close:active {
+  background: var(--n50);
+}
+.awa-body {
+  padding: 0 var(--sp5) var(--sp5);
+}
+.awa-field {
+  margin-bottom: 14px;
+}
+.awa-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--n500);
+  margin-bottom: 6px;
+  display: block;
+}
+.awa-submit {
+  width: 100%;
+  padding: var(--sp3_5);
+  border-radius: var(--r-md);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  background: var(--n900);
+  color: var(--card);
+  text-align: center;
+  margin-top: var(--sp1);
+}
+.awa-submit:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+/* Wish Grid */
+.wish-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp3);
+  padding: var(--sp3) var(--sp4) var(--sp5);
+}
+
+/* Wish Card */
+.wish-card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  padding: var(--sp3_5) var(--sp3);
+  box-shadow: var(--sh-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.15s;
+}
+.wish-card:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+/* Card Icon - 3D Cube */
+.wc-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--sp2);
+}
+.wc-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wc-icon {
+  width: var(--sp10);
+  height: var(--sp10);
+  border-radius: var(--r-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-2xl);
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--n300) 0%, var(--n200) 30%, var(--n50) 60%, var(--n200) 100%);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.wc-emoji {
+  font-size: var(--fs-2xl);
+  line-height: 1;
+}
+
+/* Barcode decoration */
+.wc-barcode {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.5px;
+  justify-content: center;
+}
+.wc-barcode text {
+  width: 1.5px;
+  height: var(--sp2);
+  background: rgba(0,0,0,0.12);
+  border-radius: 0.5px;
+}
+
+/* Card Name */
+.wc-name {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--n900);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  display: block;
+  max-width: 100%;
+}
+
+/* Card Price */
+.wc-price {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--n900);
+  margin-top: var(--sp1);
+  text-align: center;
+  display: block;
+}
+
+/* Card Actions */
+.wc-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+  margin-top: 10px;
+  width: 100%;
+}
+.wc-btn {
+  flex: 1;
+  padding: var(--sp1_5) 0;
+  border-radius: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wc-btn-convert {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
+.wc-btn-convert:active {
+  background: var(--accent-light-active);
+}
+.wc-btn-delete {
+  background: var(--red-bg);
+  color: var(--red);
+}
+.wc-btn-delete:active {
+  background: var(--red-bg-active);
+}
+
+/* Empty State */
+.wish-empty {
+  text-align: center;
+  padding: 60px var(--sp6);
+  color: var(--n500);
+}
+.wish-empty-icon {
+  font-size: var(--fs-3xl);
+  display: block;
+  margin-bottom: var(--sp3);
+}
+.wish-empty-text {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--n900);
+  display: block;
+  margin-bottom: 6px;
+}
+.wish-empty-hint {
+  font-size: var(--fs-label);
+  color: var(--n400);
+  display: block;
+  margin-bottom: var(--sp5);
+}
+.wish-empty-btn {
+  display: inline-flex;
+}

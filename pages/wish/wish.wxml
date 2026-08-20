@@ -1,0 +1,92 @@
+<view class="page-wish">
+  <!-- FAB Add Button -->
+  <view class="fab-add" bindtap="showAdd" wx:if="{{!showAddForm}}">
+    <view class="fab-icon"></view>
+    <text class="fab-text">添加心愿</text>
+  </view>
+
+  <!-- Content -->
+  <view class="wish-summary" wx:if="{{wishes.length > 0}}">
+    <view class="ws-row">
+      <view class="ws-metric">
+        <text class="ws-label">心愿数量</text>
+        <text class="ws-value">{{wishes.length}} 个</text>
+      </view>
+      <view class="ws-divider-v"></view>
+      <view class="ws-metric">
+        <text class="ws-label">总价值</text>
+        <text class="ws-value ws-value-accent">{{totalValue}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Add Wish Sheet -->
+  <view class="mask {{showAddForm ? 'show' : ''}}" bindtap="hideAdd"></view>
+  <view class="add-wish-sheet {{showAddForm ? 'show' : ''}}">
+    <view class="awa-handle"></view>
+    <view class="awa-header">
+      <text class="awa-title">添加心愿</text>
+      <view class="awa-close" bindtap="hideAdd">
+        <text>✕</text>
+      </view>
+    </view>
+    <view class="awa-body">
+      <view class="awa-field">
+        <text class="awa-label">心愿名称</text>
+        <input class="form-input" placeholder="例如：MacBook Pro" value="{{newWishName}}" bindinput="onNameInput" bindconfirm="addWish" />
+      </view>
+      <view class="awa-field">
+        <text class="awa-label">目标价格</text>
+        <input class="form-input" type="digit" placeholder="例如：12999" value="{{newWishPrice}}" bindinput="onPriceInput" bindconfirm="addWish" />
+      </view>
+      <view class="awa-submit" bindtap="addWish">
+        <text>确认添加</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Wish Grid -->
+  <view class="wish-grid" wx:if="{{wishes.length > 0}}">
+    <view class="wish-card" wx:for="{{wishes}}" wx:key="id">
+      <!-- 3D Cube Icon -->
+      <view class="wc-top">
+        <view class="wc-icon-wrap">
+          <view class="wc-icon">
+            <text class="wc-emoji">{{item.icon || '🎁'}}</text>
+          </view>
+          <view class="wc-barcode">
+            <text></text><text></text><text></text><text></text><text></text>
+            <text></text><text></text><text></text><text></text><text></text>
+            <text></text><text></text><text></text><text></text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Name -->
+      <text class="wc-name">{{item.name}}</text>
+
+      <!-- Price -->
+      <text class="wc-price">{{item.priceText}}</text>
+
+      <!-- Actions -->
+      <view class="wc-actions">
+        <view class="wc-btn wc-btn-convert" bindtap="convertToAsset" data-id="{{item.id}}" data-name="{{item.name}}" data-price="{{item.price}}" data-icon="{{item.icon}}">
+          <text>转为资产</text>
+        </view>
+        <view class="wc-btn wc-btn-delete" bindtap="removeWish" data-id="{{item.id}}" data-name="{{item.name}}">
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view class="wish-empty" wx:if="{{wishes.length === 0 && !showAddForm}}">
+    <text class="wish-empty-icon">⭐</text>
+    <text class="wish-empty-text">还没有心愿</text>
+    <text class="wish-empty-hint">把心仪的物品添加进来吧</text>
+    <view class="btn btn-primary wish-empty-btn" bindtap="showAdd">
+      <text>添加第一个心愿</text>
+    </view>
+  </view>
+</view>

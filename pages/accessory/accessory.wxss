@@ -1,0 +1,363 @@
+/* ═══════════ PAGE ACCESSORY ═══════════ */
+
+/* ── Page Container ── */
+.page-accessory {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-bottom: var(--sp5);
+}
+
+/* ── Header (Fixed + Custom Nav) ── */
+.acc-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245, 245, 245, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+
+.acc-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp3) var(--sp4);
+  height: 44px;
+  box-sizing: content-box;
+}
+
+.acc-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--n900);
+  letter-spacing: -0.2px;
+}
+
+/* Close & Save buttons */
+.acc-close-btn,
+.acc-save-btn {
+  width: var(--sp10);
+  height: var(--sp10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.acc-close-btn:active {
+  opacity: 0.6;
+}
+
+.acc-save-btn:active {
+  opacity: 0.6;
+}
+
+.acc-close-icon {
+  font-size: var(--fs-lg);
+  color: var(--n400);
+  line-height: 1;
+  font-weight: 400;
+}
+
+.acc-save-icon {
+  font-size: var(--fs-xl);
+  color: var(--accent);
+  line-height: 1;
+  font-weight: 700;
+}
+
+/* ── Icon Area ── */
+.acc-icon-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--sp8) var(--sp4) var(--sp5);
+}
+
+.acc-icon-cube {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--n300) 0%, var(--n200) 30%, var(--n50) 60%, var(--n200) 100%);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.acc-icon-cube::after {
+  content: '';
+  position: absolute;
+  top: var(--sp1);
+  left: var(--sp1);
+  right: var(--sp1);
+  height: 50%;
+  border-radius: 13px 13px 50% 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.acc-icon-cube:active {
+  transform: scale(0.95);
+}
+
+.acc-icon-emoji {
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.acc-change-icon {
+  margin-top: var(--sp2);
+  padding: var(--sp1) var(--sp4);
+  border-radius: var(--r-pill);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.acc-change-icon:active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.acc-change-text {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--n400);
+}
+
+/* ── Form Card ── */
+.acc-form {
+  background: var(--card);
+  border-radius: var(--r-xl);
+  padding: var(--sp1) 0;
+  margin: 0 var(--sp4) var(--sp3);
+  box-shadow: var(--sh-sm);
+  overflow: hidden;
+}
+
+.acc-form-row {
+  display: flex;
+  align-items: center;
+  padding: var(--sp3_5) var(--sp4);
+  border-bottom: 0.5px solid var(--n150);
+  min-height: 48px;
+}
+
+.acc-form-row:last-child {
+  border-bottom: none;
+}
+
+.acc-form-icon {
+  font-size: var(--fs-md);
+  margin-right: var(--sp2);
+  flex-shrink: 0;
+}
+
+.acc-form-input {
+  flex: 1;
+  font-size: var(--fs-caption);
+  color: var(--n700);
+  line-height: 1.5;
+}
+
+.acc-placeholder {
+  color: var(--n300);
+  font-weight: 400;
+}
+
+/* ── Price Input ── */
+.acc-price-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp1);
+}
+
+.acc-price-prefix {
+  font-size: var(--fs-caption);
+  color: var(--n700);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.acc-price-input {
+  flex: 1;
+  font-size: var(--fs-caption);
+  color: var(--n700);
+  font-weight: 600;
+  line-height: 1.5;
+  min-width: 0;
+}
+
+/* ── Form Value (Date Picker) ── */
+.acc-form-value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp1);
+}
+
+.acc-date-text {
+  font-size: var(--fs-caption);
+  color: var(--n700);
+  font-weight: 500;
+}
+
+.acc-arrow {
+  font-size: var(--fs-sm);
+  color: var(--n400);
+  font-weight: 500;
+}
+
+/* ── Toggle Switches ── */
+.acc-toggles {
+  background: var(--card);
+  border-radius: var(--r-xl);
+  padding: var(--sp1) 0;
+  margin: 0 var(--sp4) var(--sp3);
+  box-shadow: var(--sh-sm);
+  overflow: hidden;
+}
+
+.acc-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp3_5) var(--sp4);
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.04);
+}
+
+.acc-toggle-row:last-child {
+  border-bottom: none;
+}
+
+.acc-toggle-label {
+  font-size: var(--fs-caption);
+  color: var(--n700);
+  font-weight: 500;
+}
+
+.acc-switch {
+  width: 40px !important;
+  height: 22px !important;
+  transform: scale(0.9);
+  transform-origin: right center;
+  flex-shrink: 0;
+}
+
+/* ── Sold Section ── */
+.acc-sold-section {
+  background: var(--card);
+  border-radius: var(--r-xl);
+  padding: var(--sp1) 0;
+  margin: 0 var(--sp4) var(--sp3);
+  box-shadow: var(--sh-sm);
+  overflow: hidden;
+}
+
+/* ── Date Mode (Segmented Control) ── */
+.acc-date-mode {
+  background: var(--card);
+  border-radius: var(--r-xl);
+  padding: var(--sp3_5) var(--sp4);
+  margin: 0 var(--sp4) var(--sp3);
+  box-shadow: var(--sh-sm);
+}
+
+.acc-date-mode-label {
+  font-size: var(--fs-caption);
+  color: var(--n500);
+  font-weight: 500;
+  display: block;
+  margin-bottom: var(--sp2);
+}
+
+.acc-date-mode-group {
+  display: flex;
+  gap: var(--sp2);
+}
+
+.acc-date-mode-opt {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--n500);
+  background: var(--n50);
+  transition: all 0.2s;
+}
+
+.acc-date-mode-opt.active {
+  background: var(--accent);
+  color: var(--card);
+  font-weight: 600;
+}
+
+.acc-date-mode-opt:active {
+  transform: scale(0.97);
+}
+
+/* ── Bottom Spacer ── */
+.acc-bottom-spacer {
+  height: var(--sp10);
+}
+
+/* ═══════════ DATE PICKER POPUP ═══════════ */
+.date-picker-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 500;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.date-picker-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.date-picker-popup {
+  position: fixed;
+  bottom: 0;
+  left: 0; right: 0;
+  z-index: 501;
+  background: var(--card);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.date-picker-popup.show {
+  transform: translateY(0);
+}
+.date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp3) var(--sp4);
+  border-bottom: 0.5px solid var(--n150);
+}
+.dp-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--n700);
+}
+.dp-cancel-btn, .dp-confirm-btn {
+  padding: var(--sp1) var(--sp3);
+}
+.dp-btn-text {
+  font-size: var(--fs-md);
+  color: var(--n500);
+}
+.dp-confirm-text {
+  color: var(--accent);
+  font-weight: 600;
+}

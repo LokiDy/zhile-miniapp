@@ -1,0 +1,112 @@
+<view class="page-stats">
+  <!-- ═══════════ Trends Tab ═══════════ -->
+  <block>
+    <!-- 1. 资产总值 -->
+    <view class="stat-card">
+      <view class="stat-card-header">
+        <text class="sch-label">资产总值</text>
+      </view>
+      <view class="stat-card-metrics">
+        <view class="stat-metric">
+          <text class="sm-label">总价值</text>
+          <text class="sm-value">{{trend.totalValueText}}</text>
+        </view>
+        <view class="stat-metric">
+          <text class="sm-label">数量</text>
+          <text class="sm-value">{{trend.totalCount}}</text>
+        </view>
+      </view>
+      <view class="chart-area" id="chartArea-value" bindtap="onChartTap" data-chart="value">
+        <canvas type="2d" id="valueTrendChart" class="chart-canvas" style="width:100%;height:140px;"></canvas>
+      </view>
+    </view>
+
+    <!-- 2. 资产状态 -->
+    <view class="stat-card">
+      <view class="stat-card-header-row">
+        <text class="sch-label">资产状态</text>
+        <view class="status-mode-switch" bindtap="switchStatusMode">
+          <text class="sms-text {{trend.statusMode === 'money' ? 'active' : ''}}">金额</text>
+          <text class="sms-divider">/</text>
+          <text class="sms-text {{trend.statusMode === 'count' ? 'active' : ''}}">数量</text>
+        </view>
+      </view>
+      <!-- 状态行 + 图表 -->
+      <view class="chart-area" id="chartArea-status" bindtap="onChartTap" data-chart="status">
+        <canvas type="2d" id="statusChart" class="chart-canvas" style="width:100%;height:140px;"></canvas>
+      </view>
+      <!-- 金额/数量详情 -->
+      <view class="status-detail" wx:if="{{trend.statusMode === 'money'}}">
+        <view class="status-detail-row" wx:if="{{trend.hasActive}}">
+          <view class="sd-dot sd-dot-active"></view>
+          <text class="sd-label">服役中</text>
+          <text class="sd-value">{{trend.activeValueText}}</text>
+          <text class="sd-pct">{{trend.activePct}}%</text>
+        </view>
+        <view class="status-detail-row" wx:if="{{trend.hasRetired}}">
+          <view class="sd-dot sd-dot-retired"></view>
+          <text class="sd-label">已退役</text>
+          <text class="sd-value">{{trend.retiredValueText}}</text>
+          <text class="sd-pct">{{trend.retiredPct}}%</text>
+        </view>
+        <view class="status-detail-row" wx:if="{{trend.hasSold}}">
+          <view class="sd-dot sd-dot-sold"></view>
+          <text class="sd-label">已卖出</text>
+          <text class="sd-value">{{trend.soldValueText}}</text>
+          <text class="sd-pct">{{trend.soldPct}}%</text>
+        </view>
+      </view>
+      <view class="status-detail" wx:else>
+        <view class="status-detail-row" wx:if="{{trend.hasActive}}">
+          <view class="sd-dot sd-dot-active"></view>
+          <text class="sd-label">服役中</text>
+          <text class="sd-value">{{trend.activeCount}} 件</text>
+          <text class="sd-pct">{{trend.activeCountPct}}%</text>
+        </view>
+        <view class="status-detail-row" wx:if="{{trend.hasRetired}}">
+          <view class="sd-dot sd-dot-retired"></view>
+          <text class="sd-label">已退役</text>
+          <text class="sd-value">{{trend.retiredCount}} 件</text>
+          <text class="sd-pct">{{trend.retiredCountPct}}%</text>
+        </view>
+        <view class="status-detail-row" wx:if="{{trend.hasSold}}">
+          <view class="sd-dot sd-dot-sold"></view>
+          <text class="sd-label">已卖出</text>
+          <text class="sd-value">{{trend.soldCount}} 件</text>
+          <text class="sd-pct">{{trend.soldCountPct}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 3. 新增资产 -->
+    <view class="stat-card">
+      <view class="stat-card-header">
+        <text class="sch-label">新增资产</text>
+      </view>
+      <view class="stat-card-metrics">
+        <view class="stat-metric">
+          <text class="sm-label">购入总额</text>
+          <text class="sm-value">{{trend.newTotalText}}</text>
+        </view>
+      </view>
+      <view class="chart-area" id="chartArea-new" bindtap="onChartTap" data-chart="new">
+        <canvas type="2d" id="newAssetsChart" class="chart-canvas" style="width:100%;height:140px;"></canvas>
+      </view>
+    </view>
+
+    <!-- 4. 日均成本 -->
+    <view class="stat-card">
+      <view class="stat-card-header">
+        <text class="sch-label">日均成本</text>
+        <text class="sch-value">{{trend.avgDailyText}}</text>
+        <text class="sch-subtitle">所有资产日均成本平均</text>
+      </view>
+      <view class="chart-area" id="chartArea-daily" bindtap="onChartTap" data-chart="daily">
+        <canvas type="2d" id="dailyCostChart" class="chart-canvas" style="width:100%;height:140px;"></canvas>
+      </view>
+    </view>
+
+    <!-- bottom spacer -->
+    <view style="height:40px;"></view>
+  </block>
+</view>

@@ -1,0 +1,123 @@
+<!--pages/settings/settings.wxml-->
+<view class="settings-page">
+
+  <!-- 分类管理 -->
+  <view class="section-label">分类管理</view>
+  <view class="settings-section">
+    <view class="settings-cat-list">
+      <!-- 每个分类 -->
+      <view class="settings-cat-item" wx:for="{{categories}}" wx:key="id">
+        <!-- 编辑模式 -->
+        <block wx:if="{{editingCatId === item.id}}">
+          <view class="sci-edit-row">
+            <input class="sci-edit-input" placeholder="分类名称" value="{{editingCatName}}" bindinput="onEditCatNameInput" focus="{{editingCatId === item.id}}" />
+          </view>
+          <view class="sci-btn-group">
+            <view class="sci-btn sci-btn-confirm" bindtap="confirmEditCat">
+              <text class="sci-btn-icon">✓</text>
+            </view>
+            <view class="sci-btn sci-btn-cancel" bindtap="cancelEditCat">
+              <text class="sci-btn-icon">✕</text>
+            </view>
+          </view>
+        </block>
+        <!-- 正常显示模式 -->
+        <block wx:else>
+          <view class="sci-info">
+            <text class="sci-name">{{item.name}}</text>
+            <text class="sci-count" wx:if="{{catCounts[item.name]}}">{{catCounts[item.name]}}件</text>
+          </view>
+          <view class="sci-btn-group">
+            <view class="sci-btn sci-btn-edit" bindtap="startEditCat" data-id="{{item.id}}" data-name="{{item.name}}">
+              <text class="sci-btn-icon">✎</text>
+            </view>
+            <view class="sci-btn sci-btn-delete" bindtap="deleteCategory" data-id="{{item.id}}" data-name="{{item.name}}">
+              <text class="sci-btn-icon">🗑</text>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 添加分类按钮 / 表单 -->
+      <view class="settings-cat-item add-cat-trigger" bindtap="toggleAddCat" wx:if="{{!showAddCat}}">
+        <view class="sci-info">
+          <text class="sci-name add-cat-name">＋ 添加分类</text>
+        </view>
+      </view>
+
+      <!-- 内联添加表单 -->
+      <view class="add-cat-form" wx:if="{{showAddCat}}">
+        <view class="acf-row">
+          <input class="acf-input" placeholder="输入分类名称" value="{{newCatName}}" bindinput="onNewCatNameInput" focus="{{showAddCat}}" bindconfirm="addCategory" />
+          <view class="acf-btn acf-btn-add" bindtap="addCategory">添加</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 偏好设置 -->
+  <view class="section-label">偏好设置</view>
+  <view class="settings-section">
+    <view class="settings-menu-row">
+      <view class="smr-icon smr-icon-currency">💱</view>
+      <text class="smr-label">货币单位</text>
+      <text class="smr-value">CNY ¥</text>
+      <text class="smr-arrow">›</text>
+    </view>
+    <view class="settings-menu-divider"></view>
+    <view class="settings-menu-row">
+      <view class="smr-icon smr-icon-separator">🔢</view>
+      <text class="smr-label">千分位分隔符</text>
+      <text class="smr-value">{{thousandSeparator ? '已开启' : '已关闭'}}</text>
+      <switch class="settings-switch" checked="{{thousandSeparator}}" bindchange="toggleThousandSeparator" color="#1a1a1a" />
+    </view>
+    <view class="settings-menu-divider"></view>
+    <picker mode="selector" range="{{decimalOptions}}" value="{{decimalPlacesIndex}}" bindchange="onDecimalChange">
+      <view class="settings-menu-row">
+        <view class="smr-icon smr-icon-decimal">.`</view>
+        <text class="smr-label">保留小数位数</text>
+        <text class="smr-value">{{decimalPlacesText}}</text>
+        <text class="smr-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section-label">关于</view>
+  <view class="settings-section">
+    <view class="settings-menu-row">
+      <view class="smr-icon smr-icon-version">ℹ️</view>
+      <text class="smr-label">版本</text>
+      <text class="smr-value">v1.0.0</text>
+    </view>
+    <view class="settings-menu-divider"></view>
+    <view class="settings-menu-row" bindtap="showFeedback">
+      <view class="smr-icon smr-icon-feedback">💬</view>
+      <text class="smr-label">反馈与支持</text>
+      <text class="smr-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 反馈弹窗 -->
+  <view class="feedback-mask" wx:if="{{showFeedbackModal}}" bindtap="hideFeedback"></view>
+  <view class="feedback-modal" wx:if="{{showFeedbackModal}}">
+    <view class="feedback-modal-header">
+      <text class="feedback-modal-title">反馈与支持</text>
+      <text class="feedback-modal-close" bindtap="hideFeedback">✕</text>
+    </view>
+    <view class="feedback-modal-body">
+      <view class="feedback-qr-area">
+        <image class="feedback-qr-img" src="/assets/微信二维码.jpg" mode="aspectFit"></image>
+      </view>
+      <view class="feedback-info">
+        <text class="feedback-info-item">感谢使用「值了」！</text>
+        <text class="feedback-info-item">如有问题或建议，欢迎联系：</text>
+        <text class="feedback-info-contact">微信号：_dy1204</text>
+        <text class="feedback-info-contact">邮箱：oakyue@outlook.com</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-bottom" style="height: 40px;"></view>
+</view>

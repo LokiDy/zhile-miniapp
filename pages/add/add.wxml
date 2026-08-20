@@ -1,0 +1,350 @@
+<view class="page-add">
+  <!-- 顶部导航栏 -->
+  <view class="add-header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="add-header-bar">
+      <view class="back-btn" bindtap="goBack">
+        <text class="back-icon">←</text>
+      </view>
+      <text class="header-title">{{editId ? '编辑物品' : (wishId ? '心愿转资产' : '添加物品')}}</text>
+      <view class="save-btn" bindtap="saveAsset">
+        <text class="save-text">保存</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图标区域 -->
+  <view class="add-icon-area">
+    <view class="icon-display" bindtap="showEmojiPicker">
+      <view class="icon-cube">
+        <text class="icon-emoji">{{icon || '📦'}}</text>
+      </view>
+    </view>
+    <view class="change-icon-btn" bindtap="showEmojiPicker">
+      <text class="change-icon-text">更换图标</text>
+    </view>
+  </view>
+
+  <!-- 类型选择 -->
+  <view class="type-row">
+    <view class="type-option {{assetType === 'asset' ? 'active' : ''}}" bindtap="selectType" data-type="asset">
+      <text>资产</text>
+    </view>
+    <view class="type-option {{assetType === 'wish' ? 'active' : ''}}" bindtap="selectType" data-type="wish">
+      <text>心愿</text>
+    </view>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-section">
+    <!-- 名称 -->
+    <view class="form-row">
+      <text class="form-label">名称</text>
+      <input
+        class="form-input-inline"
+        placeholder="输入物品名称"
+        placeholder-class="form-placeholder"
+        value="{{name}}"
+        bindinput="onNameInput"
+        bindblur="updatePreview"
+      />
+    </view>
+
+    <!-- 价格 -->
+    <view class="form-row">
+      <text class="form-label">价格</text>
+      <view class="price-input-wrap">
+        <text class="price-prefix">¥</text>
+        <input
+          class="price-input"
+          type="digit"
+          placeholder="0.00"
+          placeholder-class="form-placeholder"
+          value="{{priceStr}}"
+          bindinput="onPriceInput"
+          bindblur="updatePreview"
+        />
+      </view>
+    </view>
+
+    <!-- 分类 -->
+    <view class="form-row" bindtap="toggleCatDropdown">
+      <text class="form-label">分类</text>
+      <view class="form-value-row">
+        <text class="form-value {{cat ? '' : 'form-placeholder'}}">{{cat ? cat.name : '选择分类'}}</text>
+        <text class="form-arrow">{{showCatDropdown ? '∧' : '∨'}}</text>
+      </view>
+    </view>
+
+    <!-- 分类下拉面板 -->
+    <view class="cat-dropdown {{showCatDropdown ? 'show' : ''}}" catchtap="toggleCatDropdown">
+      <scroll-view class="cat-dropdown-scroll" scroll-y>
+        <view
+          class="cat-dropdown-item {{cat && cat.name === item.name ? 'active' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="id"
+          catchtap="selectCat"
+          data-index="{{index}}"
+        >
+          <text class="cat-dropdown-icon">{{item.icon}}</text>
+          <text class="cat-dropdown-name">{{item.name}}</text>
+          <text class="cat-dropdown-check" wx:if="{{cat && cat.name === item.name}}">✓</text>
+        </view>
+        <view
+          class="cat-dropdown-item"
+          catchtap="selectCat"
+          data-index="-1"
+        >
+          <text class="cat-dropdown-icon"></text>
+          <text class="cat-dropdown-name">未分类</text>
+          <text class="cat-dropdown-check" wx:if="{{cat && cat.name === '未分类'}}">✓</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 购买日期 -->
+    <view class="form-row" bindtap="showDatePicker" data-field="date">
+      <text class="form-label">购买日期</text>
+      <view class="form-value-row">
+        <text class="form-value {{date ? '' : 'form-placeholder'}}">{{date || '选择日期'}}</text>
+        <text class="form-arrow">∨</text>
+      </view>
+    </view>
+
+    <!-- 已退役开关（独占一行） -->
+    <view class="toggle-row" wx:if="{{assetType === 'asset'}}">
+      <text class="toggle-label">已退役</text>
+      <switch class="add-toggle" checked="{{isRetired}}" bindchange="toggleRetired" color="#FF9800"/>
+    </view>
+
+    <!-- 退役日期 (开关开启时展开) -->
+    <view class="expand-section {{isRetired ? 'open' : ''}}">
+      <view class="expand-row" bindtap="showDatePicker" data-field="retiredDate">
+        <text class="expand-label">退役日期</text>
+        <view class="form-value-row">
+          <text class="form-value {{retiredDate ? '' : 'form-placeholder'}}">{{retiredDate || '选择日期'}}</text>
+          <text class="form-arrow">∨</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 已卖出开关（独占一行） -->
+    <view class="toggle-row" wx:if="{{assetType === 'asset'}}">
+      <text class="toggle-label">已卖出</text>
+      <switch class="add-toggle" checked="{{isSold}}" bindchange="toggleSold" color="#9E9E9E"/>
+    </view>
+
+    <!-- 卖出信息 (开关开启时展开) -->
+    <view class="expand-section {{isSold ? 'open' : ''}}">
+      <view class="expand-row" style="border-bottom: none;">
+        <text class="expand-label">卖出价格</text>
+        <view class="price-input-wrap">
+          <text class="price-prefix">¥</text>
+          <input
+            class="price-input"
+            type="digit"
+            placeholder="0.00"
+            placeholder-class="form-placeholder"
+            value="{{soldPriceStr}}"
+            bindinput="onSoldPriceInput"
+          />
+        </view>
+      </view>
+      <view class="expand-row" bindtap="showDatePicker" data-field="soldDate">
+        <text class="expand-label">卖出日期</text>
+        <view class="form-value-row">
+          <text class="form-value {{soldDate ? '' : 'form-placeholder'}}">{{soldDate || '选择日期'}}</text>
+          <text class="form-arrow">∨</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成本计算规则：按天 -->
+  <view class="form-section" wx:if="{{assetType === 'asset'}}">
+    <view class="section-title">成本计算规则</view>
+    <view class="cost-rule-group">
+      <view class="cost-rule-opt active">
+        <text>按天</text>
+      </view>
+    </view>
+
+    <!-- 目标日均 -->
+    <view class="section-title" style="margin-top: 16px;">目标日均</view>
+    <view class="cost-rule-group">
+      <view
+        class="cost-rule-opt {{targetMode === 'none' ? 'active' : ''}}"
+        bindtap="selectTargetMode"
+        data-mode="none"
+      >
+        <text>不设定</text>
+      </view>
+      <view
+        class="cost-rule-opt {{targetMode === 'price' ? 'active' : ''}}"
+        bindtap="selectTargetMode"
+        data-mode="price"
+      >
+        <text>按价格</text>
+      </view>
+    </view>
+
+    <!-- 目标日均输入 -->
+    <view class="target-custom-row" wx:if="{{targetMode === 'price'}}">
+      <text class="target-custom-label">按价格</text>
+      <view class="target-custom-input-wrap">
+        <text class="price-prefix">¥</text>
+        <input
+          class="target-custom-input"
+          type="digit"
+          placeholder="自动计算，可修改"
+          placeholder-class="form-placeholder"
+          value="{{targetDailyStr}}"
+          bindinput="onTargetDailyInput"
+        />
+        <text class="target-unit">/天</text>
+      </view>
+    </view>
+
+    <!-- 目标预览信息 -->
+    <view class="target-preview" wx:if="{{targetMode === 'price' && targetDaily > 0 && targetPreviewVisible}}">
+      <text class="tp-current">当前: {{targetPreviewCurrent}}</text>
+      <text class="tp-divider">→</text>
+      <text class="tp-target">目标: {{targetPreviewTarget}}</text>
+      <text class="tp-date" wx:if="{{targetPreviewDate}}">预计 {{targetPreviewDate}} 达成</text>
+      <text class="tp-remain" wx:if="{{targetPreviewRemain}}">还剩 {{targetPreviewRemain}}</text>
+    </view>
+
+    <!-- 附属项 -->
+    <view class="section-title-row" style="margin-top: 16px;">
+      <text class="section-title" style="margin: 0;">附属项</text>
+      <view class="cost-rule-opt" style="flex: none; padding: 4px 14px; font-size: 16px; font-weight: 700;" bindtap="addAccessory">
+        <text>+</text>
+      </view>
+    </view>
+    <view class="acc-list" wx:if="{{accessories.length > 0}}">
+      <view class="acc-item" wx:for="{{accessories}}" wx:key="id" bindtap="editAccessory" data-index="{{index}}">
+        <view class="acc-item-icon-wrap">
+          <text class="acc-item-icon">{{item.icon || '📦'}}</text>
+        </view>
+        <view class="acc-item-body">
+          <view class="acc-item-top">
+            <text class="acc-item-name">{{item.name}}</text>
+            <view class="acc-item-status-badge {{item.status === 'active' ? 'active' : item.status === 'retired' ? 'retired' : 'sold'}}">
+              <view class="acc-status-dot"></view>
+              <text class="acc-status-text">{{item.status === 'active' ? '服役中' : item.status === 'retired' ? '已退役' : '已卖出'}}</text>
+            </view>
+          </view>
+          <view class="acc-item-bottom">
+            <text class="acc-item-daily">{{item.dailyCostText}}/天</text>
+            <text class="acc-item-price">{{item.priceText}}</text>
+          </view>
+        </view>
+        <view class="acc-item-more" catchtap="accItemMore" data-index="{{index}}">
+          <text class="acc-more-icon">···</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="form-section">
+    <view class="section-title">备注</view>
+    <textarea
+      class="notes-textarea"
+      placeholder="添加备注信息（选填）"
+      placeholder-class="form-placeholder"
+      value="{{notes}}"
+      bindinput="onNotesInput"
+      maxlength="500"
+      auto-height
+    />
+    <text class="notes-count">{{notes.length}}/500</text>
+  </view>
+
+  <!-- 开关选项 (V1 仅 UI) -->
+  <view class="form-section">
+    <view class="toggle-row">
+      <text class="toggle-label">置顶</text>
+      <switch class="add-toggle" checked="{{pinned}}" bindchange="onPinnedChange" color="#1a1a1a"/>
+    </view>
+    <view class="toggle-row">
+      <text class="toggle-label">不计入总资产</text>
+      <switch class="add-toggle" checked="{{excludeTotal}}" bindchange="onExcludeTotalChange" color="#EF4444"/>
+    </view>
+    <view class="toggle-row">
+      <text class="toggle-label">不计入日均</text>
+      <switch class="add-toggle" checked="{{excludeDaily}}" bindchange="onExcludeDailyChange" color="#EF4444"/>
+    </view>
+  </view>
+
+  <!-- 日均成本预览卡片 -->
+  <view class="preview-card" wx:if="{{assetType === 'asset' && previewVisible}}">
+    <view class="preview-top">
+      <text class="preview-label">日均成本预览</text>
+      <text class="preview-days">{{previewDays}}</text>
+    </view>
+    <text class="preview-cost">{{previewDailyText}}</text>
+    <view class="preview-bar-track">
+      <view class="preview-bar-fill" style="width: {{previewBarPct}}%;"></view>
+    </view>
+    <text class="preview-hint">成本越低，越"值了"</text>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-spacer safe-bottom"></view>
+
+  <!-- Emoji 选择器遮罩 -->
+  <view class="emoji-mask {{showEmojiPanel ? 'show' : ''}}" bindtap="hideEmojiPicker"></view>
+
+  <!-- Emoji 选择器面板 -->
+  <view class="emoji-panel {{showEmojiPanel ? 'show' : ''}}">
+    <view class="emoji-panel-header">
+      <text class="emoji-panel-title">选择图标</text>
+      <view class="emoji-panel-close" bindtap="hideEmojiPicker">
+        <text>✕</text>
+      </view>
+    </view>
+
+    <!-- Emoji 分类 Tab -->
+    <scroll-view class="emoji-cat-tabs" scroll-x enable-flex>
+      <view
+        class="emoji-cat-tab {{emojiCatIndex === index ? 'active' : ''}}"
+        wx:for="{{emojiCategories}}"
+        wx:key="name"
+        bindtap="selectEmojiCat"
+        data-index="{{index}}"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- Emoji 网格 -->
+    <scroll-view class="emoji-grid-scroll" scroll-y>
+      <view class="emoji-grid">
+        <view
+          class="emoji-item {{icon === item ? 'active' : ''}}"
+          wx:for="{{currentEmojis}}"
+          wx:key="*this"
+          bindtap="selectEmoji"
+          data-emoji="{{item}}"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 日期选择器弹窗 -->
+  <view class="date-picker-mask {{showDatePickerPopup ? 'show' : ''}}" bindtap="hideDatePicker"></view>
+  <view class="date-picker-popup {{showDatePickerPopup ? 'show' : ''}}">
+    <view class="date-picker-header">
+      <view class="dp-cancel-btn" bindtap="hideDatePicker">
+        <text class="dp-btn-text">取消</text>
+      </view>
+      <text class="dp-title">选择日期</text>
+      <view class="dp-confirm-btn" bindtap="confirmDatePicker">
+        <text class="dp-btn-text dp-confirm-text">确定</text>
+      </view>
+    </view>
+    <date-picker id="mainDatePicker" value="{{pickerDateValue}}" bindchange="onPickerDateChange" bindpickend="onPickerPickEnd"></date-picker>
+  </view>
+</view>

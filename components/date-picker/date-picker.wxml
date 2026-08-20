@@ -1,0 +1,18 @@
+<picker-view
+  indicator-style="height: 44px;"
+  mask-style="background: linear-gradient(to bottom, rgba(255,255,255,0.85), rgba(255,255,255,0.15)), linear-gradient(to top, rgba(255,255,255,0.85), rgba(255,255,255,0.15));"
+  value="{{[yearIdx, monthIdx, dayIdx]}}"
+  bindchange="onColumnChange"
+  bindpickend="onPickEnd"
+  style="height: 264px;"
+>
+  <picker-view-column>
+    <view wx:for="{{years}}" wx:key="index" style="line-height: 44px; text-align: center; color: var(--n900); font-size: var(--fs-md);">{{item}}年</view>
+  </picker-view-column>
+  <picker-view-column>
+    <view wx:for="{{months}}" wx:key="index" style="line-height: 44px; text-align: center; color: var(--n900); font-size: var(--fs-md);">{{item}}月</view>
+  </picker-view-column>
+  <picker-view-column>
+    <view wx:for="{{days}}" wx:key="index" style="line-height: 44px; text-align: center; color: var(--n900); font-size: var(--fs-md);">{{item}}日</view>
+  </picker-view-column>
+</picker-view>

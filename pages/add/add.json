@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "添加物品",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "date-picker": "/components/date-picker/date-picker"
+  }
+}

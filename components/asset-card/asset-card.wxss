@@ -1,0 +1,137 @@
+/* ═══════════ ASSET CARD COMPONENT (资产卡片) ═══════════ */
+.asset-card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  padding: var(--sp3);
+  padding-bottom: var(--sp3);
+  box-shadow: var(--sh-sm);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.15s;
+  min-height: 180px;
+}
+.asset-card:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+/* ── Header: 左图标 + 右状态 ── */
+.ac-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp2);
+}
+
+.ac-icon-wrap {
+  flex-shrink: 0;
+}
+.ac-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-2xl);
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--n300) 0%, var(--n200) 30%, var(--n50) 60%, var(--n200) 100%);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.ac-emoji {
+  font-size: var(--fs-2xl);
+  line-height: 1;
+}
+
+/* ── Status Tag（所有状态都显示）── */
+.ac-status {
+  display: flex;
+  align-items: center;
+  gap: var(--sp1);
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: calc(var(--sp1) * -1);
+}
+.ac-status-active { }
+.ac-status-retired { }
+.ac-status-sold { }
+
+.ac-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.dot-active { background: var(--accent); }
+.dot-retired { background: var(--orange); }
+.dot-sold { background: var(--sold-gray); }
+
+.ac-status-text {
+  font-size: var(--fs-xxs);
+  color: var(--n400);
+  font-weight: 500;
+}
+
+/* ── Name ── */
+.ac-name {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--n900);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  margin-bottom: var(--sp1);
+}
+
+/* ── Price + Daily row ── */
+.ac-info-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+.ac-price {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--n900);
+}
+.ac-daily {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--n400);
+}
+
+/* ── Days ── */
+.ac-days {
+  font-size: var(--fs-xxs);
+  color: var(--n400);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ── Progress ── */
+.ac-progress {
+  margin-top: 6px;
+}
+.ac-progress-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--n100);
+  overflow: hidden;
+}
+.ac-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+.ac-progress-label {
+  font-size: var(--fs-xxs);
+  color: var(--accent);
+  margin-top: 3px;
+  font-weight: 600;
+  display: block;
+  text-align: center;
+}

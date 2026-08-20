@@ -1,0 +1,197 @@
+/* ═══════════ STATS PAGE ═══════════ */
+
+/* Page */
+.page-stats {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* Stat Card */
+.stat-card {
+  margin: 0 var(--sp4) var(--sp3);
+  background: var(--card);
+  border-radius: var(--r-xl);
+  padding: var(--sp5) var(--sp5) var(--sp4);
+  box-shadow: var(--sh-sm);
+}
+.stat-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: var(--sp3);
+}
+.stat-card-metrics {
+  display: flex;
+  gap: var(--sp6);
+  margin-bottom: var(--sp4);
+}
+.stat-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sm-label {
+  font-size: var(--fs-sm);
+  color: var(--n400);
+  font-weight: 400;
+}
+.sm-value {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--n900);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+/* Stat Card Header Row */
+.stat-card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp4);
+}
+.sch-label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--n500);
+  display: block;
+}
+.sch-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--n900);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  display: block;
+}
+.sch-subtitle {
+  font-size: var(--fs-xs);
+  color: var(--n400);
+  font-weight: 400;
+  display: block;
+}
+
+/* Chart Area */
+.chart-area {
+  width: 100%;
+  height: 140px;
+  position: relative;
+  border-radius: var(--r-sm);
+  overflow: visible;
+  background: var(--card);
+}
+
+/* Chart Tooltip */
+.chart-tooltip {
+  position: absolute;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  background: var(--card);
+  border-radius: var(--r-sm);
+  padding: var(--sp1) 10px;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.chart-tooltip.show {
+  display: flex;
+}
+.chart-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--card);
+}
+.tt-value {
+  font-size: var(--fs-label);
+  color: var(--n900);
+  font-weight: 700;
+}
+.tt-label {
+  font-size: var(--fs-xxs);
+  color: var(--n400);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.chart-canvas {
+  width: 100%;
+  height: 140px;
+}
+
+/* ═══════════ Status Mode Switch (金额/数量) ═══════════ */
+.status-mode-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--sp1);
+  padding: var(--sp1) 10px;
+  background: var(--bg);
+  border-radius: var(--r-pill);
+}
+.sms-text {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--n400);
+  transition: all 0.2s;
+}
+.sms-text.active {
+  color: var(--n900);
+  font-weight: 700;
+}
+.sms-divider {
+  font-size: var(--fs-sm);
+  color: var(--n300);
+}
+
+/* ═══════════ Status Detail Rows ═══════════ */
+.status-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: var(--sp4);
+  padding-top: var(--sp4);
+  border-top: 1px solid var(--n100);
+}
+.status-detail-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+}
+.sd-dot {
+  width: var(--sp2);
+  height: var(--sp2);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sd-dot-active { background: var(--accent); }
+.sd-dot-retired { background: var(--orange); }
+.sd-dot-sold { background: var(--sold-gray); }
+.sd-label {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--n700);
+  flex-shrink: 0;
+  width: 56px;
+}
+.sd-value {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--n700);
+  flex: 1;
+  text-align: right;
+}
+.sd-pct {
+  font-size: var(--fs-sm);
+  color: var(--n400);
+  flex-shrink: 0;
+  width: 44px;
+  text-align: right;
+}

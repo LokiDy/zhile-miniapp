@@ -6,7 +6,7 @@ App({
     // 初始化云开发
     if (wx.cloud) {
       try {
-        wx.cloud.init({ env: 'cloud1-d4gydx64n7e97444c', traceUser: false })
+        wx.cloud.init({ env: 'your-cloud-env-id', traceUser: false })
         this.cloudReady = true
       } catch (e) {
         console.warn('云开发初始化失败，使用本地存储模式', e)

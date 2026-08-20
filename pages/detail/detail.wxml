@@ -7,11 +7,6 @@
       <view class="dnav-btn" bindtap="goBack">
         <text class="dnav-icon">✕</text>
       </view>
-      <view class="dnav-right">
-        <view class="dnav-btn" bindtap="goEdit">
-          <text class="dnav-icon">✏️</text>
-        </view>
-      </view>
     </view>
 
     <!-- Hero Content -->
@@ -155,9 +150,11 @@
 
   <!-- Action Bar -->
   <view class="detail-action-bar safe-bottom">
-    <view class="dab-item dab-delete" bindtap="deleteAsset">
-      <text class="dab-icon">🗑️</text>
-      <text class="dab-label">删除</text>
+    <view class="bar-btn-secondary" bindtap="goEdit">
+      <text class="bar-btn-text">编辑</text>
+    </view>
+    <view class="bar-btn-danger" bindtap="deleteAsset">
+      <text class="bar-btn-text-light">删除</text>
     </view>
   </view>
 </view>

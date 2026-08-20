@@ -2,14 +2,8 @@
   <!-- 顶部导航栏 -->
   <view class="add-header" style="padding-top: {{statusBarHeight}}px;">
     <view class="add-header-bar">
-      <view class="back-btn" bindtap="goBack">
-        <text class="back-icon">←</text>
-      </view>
-      <text class="header-title">{{editId ? '编辑物品' : (wishId ? '心愿转资产' : '添加物品')}}</text>
-      <view class="save-btn" bindtap="saveAsset">
-        <text class="save-text">保存</text>
-      </view>
-    </view>
+    <text class="header-title">{{editId ? '编辑物品' : (wishId ? '心愿转资产' : '添加物品')}}</text>
+  </view>
   </view>
 
   <!-- 图标区域 -->
@@ -286,7 +280,7 @@
     <view class="preview-bar-track">
       <view class="preview-bar-fill" style="width: {{previewBarPct}}%;"></view>
     </view>
-    <text class="preview-hint">成本越低，越"值了"</text>
+    <text class="preview-hint">成本越低，越"值千金"</text>
   </view>
 
   <!-- 底部占位 -->
@@ -346,5 +340,15 @@
       </view>
     </view>
     <date-picker id="mainDatePicker" value="{{pickerDateValue}}" bindchange="onPickerDateChange" bindpickend="onPickerPickEnd"></date-picker>
+  </view>
+
+  <!-- 底部保存栏 -->
+  <view class="save-bar safe-bottom">
+    <view class="bar-btn-secondary" bindtap="goBack">
+      <text class="bar-btn-text">取消</text>
+    </view>
+    <view class="bar-btn-primary" bindtap="saveAsset">
+      <text class="bar-btn-text-light">保存</text>
+    </view>
   </view>
 </view>

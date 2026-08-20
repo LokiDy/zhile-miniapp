@@ -36,7 +36,6 @@ Page({
   },
 
   onLoad(options) {
-    // 获取系统状态栏高度
     const sysInfo = wx.getSystemInfoSync()
     this.setData({ statusBarHeight: sysInfo.statusBarHeight || 20 })
 

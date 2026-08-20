@@ -67,7 +67,6 @@ Page({
 
   onLoad(options) {
     const categories = app.globalData.categories || []
-    // 获取系统状态栏高度
     const sysInfo = wx.getSystemInfoSync()
     this.setData({ categories, statusBarHeight: sysInfo.statusBarHeight || 20 })
 
@@ -374,7 +373,7 @@ Page({
       unit = '/次'
     }
 
-    // 进度条: 价格越高越"值了"的指标 (成本越低越好)
+    // 进度条: 价格越高越"值千金"的指标 (成本越低越好)
     const barPct = Math.min(100, Math.max(0, 100 - (dailyCost / (price * 0.01)) * 100))
 
     this.setData({

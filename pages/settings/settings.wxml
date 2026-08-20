@@ -110,7 +110,7 @@
         <image class="feedback-qr-img" src="/assets/微信二维码.jpg" mode="aspectFit"></image>
       </view>
       <view class="feedback-info">
-        <text class="feedback-info-item">感谢使用「值了」！</text>
+        <text class="feedback-info-item">感谢使用「值千金」！</text>
         <text class="feedback-info-item">如有问题或建议，欢迎联系：</text>
         <text class="feedback-info-contact">微信号：_dy1204</text>
         <text class="feedback-info-contact">邮箱：oakyue@outlook.com</text>

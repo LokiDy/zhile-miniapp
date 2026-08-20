@@ -4,7 +4,7 @@
 .page-accessory {
   min-height: 100vh;
   background: var(--bg);
-  padding-bottom: var(--sp5);
+  padding-bottom: 80px;
 }
 
 /* ── Header (Fixed + Custom Nav) ── */
@@ -21,7 +21,7 @@
 .acc-header-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding: var(--sp3) var(--sp4);
   height: 44px;
   box-sizing: content-box;
@@ -34,24 +34,6 @@
   letter-spacing: -0.2px;
 }
 
-/* Close & Save buttons */
-.acc-close-btn,
-.acc-save-btn {
-  width: var(--sp10);
-  height: var(--sp10);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.acc-close-btn:active {
-  opacity: 0.6;
-}
-
-.acc-save-btn:active {
-  opacity: 0.6;
-}
-
 .acc-close-icon {
   font-size: var(--fs-lg);
   color: var(--n400);
@@ -59,11 +41,54 @@
   font-weight: 400;
 }
 
-.acc-save-icon {
-  font-size: var(--fs-xl);
-  color: var(--accent);
-  line-height: 1;
-  font-weight: 700;
+/* ── Bottom Save Bar ── */
+.save-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--card);
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.06);
+  padding: var(--sp3) var(--sp4);
+  display: flex;
+  gap: var(--sp3);
+}
+.bar-btn-secondary {
+  flex: 1;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--n100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bar-btn-secondary:active {
+  background: var(--n200);
+  transform: scale(0.98);
+}
+.bar-btn-primary {
+  flex: 1;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--n900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bar-btn-primary:active {
+  background: var(--n950);
+  transform: scale(0.98);
+}
+.bar-btn-text {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--n700);
+}
+.bar-btn-text-light {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--card);
 }
 
 /* ── Icon Area ── */

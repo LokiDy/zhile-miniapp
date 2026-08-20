@@ -4,7 +4,7 @@
 .page-add {
   min-height: 100vh;
   background: var(--bg);
-  padding-bottom: var(--sp5);
+  padding-bottom: 80px;
 }
 
 /* ═══════════ HEADER (Sticky + Blur) ═══════════ */
@@ -20,7 +20,7 @@
 .add-header-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding: var(--sp3) var(--sp4);
 }
 .header-title {
@@ -29,43 +29,55 @@
   color: var(--n900);
   letter-spacing: -0.2px;
 }
-.back-btn {
-  width: var(--sp10);
-  height: var(--sp10);
-  border-radius: 50%;
+
+/* ═══════════ BOTTOM SAVE BAR ═══════════ */
+.save-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
   background: var(--card);
-  box-shadow: var(--sh-xs);
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.06);
+  padding: var(--sp3) var(--sp4);
+  display: flex;
+  gap: var(--sp3);
+}
+.bar-btn-secondary {
+  flex: 1;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--n100);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.back-btn:active {
-  background: var(--n100);
-  transform: scale(0.95);
+.bar-btn-secondary:active {
+  background: var(--n200);
+  transform: scale(0.98);
 }
-.back-icon {
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  color: var(--n900);
-  line-height: 1;
-}
-.save-btn {
-  padding: var(--sp2) var(--sp5);
+.bar-btn-primary {
+  flex: 1;
+  height: 44px;
   border-radius: var(--r-pill);
   background: var(--n900);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.save-btn:active {
+.bar-btn-primary:active {
   background: var(--n950);
-  transform: scale(0.96);
+  transform: scale(0.98);
 }
-.save-text {
-  font-size: var(--fs-caption);
+.bar-btn-text {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--n700);
+}
+.bar-btn-text-light {
+  font-size: var(--fs-md);
   font-weight: 600;
   color: var(--card);
-  letter-spacing: 0.3px;
 }
 
 /* ═══════════ ICON AREA ═══════════ */

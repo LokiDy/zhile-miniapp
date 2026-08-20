@@ -2,13 +2,7 @@
   <!-- 顶部导航栏 -->
   <view class="acc-header" style="padding-top: {{statusBarHeight}}px;">
     <view class="acc-header-bar">
-      <view class="acc-close-btn" bindtap="goBack">
-        <text class="acc-close-icon">✕</text>
-      </view>
       <text class="acc-title">{{editId ? '编辑附加项' : '新增附加项'}}</text>
-      <view class="acc-save-btn" bindtap="saveAccessory">
-        <text class="acc-save-icon">✓</text>
-      </view>
     </view>
   </view>
 
@@ -112,5 +106,15 @@
       </view>
     </view>
     <date-picker id="mainDatePicker" value="{{pickerDateValue}}" bindchange="onPickerDateChange" bindpickend="onPickerPickEnd"></date-picker>
+  </view>
+
+  <!-- 底部保存栏 -->
+  <view class="save-bar safe-bottom">
+    <view class="bar-btn-secondary" bindtap="goBack">
+      <text class="bar-btn-text">取消</text>
+    </view>
+    <view class="bar-btn-primary" bindtap="saveAccessory">
+      <text class="bar-btn-text-light">保存</text>
+    </view>
   </view>
 </view>

@@ -352,36 +352,47 @@
   left: 0;
   right: 0;
   background: var(--card);
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.06);
+  padding: var(--sp3) var(--sp4);
+  display: flex;
+  gap: var(--sp3);
+  z-index: 100;
+}
+.bar-btn-secondary {
+  flex: 1;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--n100);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--sp3) 0 var(--sp4);
-  z-index: 100;
 }
-
-.dab-item {
+.bar-btn-secondary:active {
+  background: var(--n200);
+  transform: scale(0.98);
+}
+.bar-btn-danger {
+  flex: 1;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--red);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--sp1);
-  padding: var(--sp2) var(--sp5);
-  border-radius: var(--r-md);
+  justify-content: center;
 }
-
-.dab-item:active {
-  background: var(--n100);
+.bar-btn-danger:active {
+  opacity: 0.85;
+  transform: scale(0.98);
 }
-
-.dab-icon {
-  font-size: var(--fs-xl);
-  line-height: 1;
+.bar-btn-text {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--n700);
 }
-
-.dab-label {
-  font-size: var(--fs-xs);
-  color: var(--red);
-  font-weight: 500;
+.bar-btn-text-light {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--card);
 }
 
 /* ── Accessories Section ── */

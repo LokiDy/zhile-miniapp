@@ -3,6 +3,7 @@ const app = getApp()
 
 Page({
   data: {
+    scrollHeight: '100vh',
     categories: [],
     catCounts: {},
     showAddCat: false,
@@ -17,6 +18,10 @@ Page({
   },
 
   onLoad() {
+    const sysInfo = wx.getSystemInfoSync()
+    const tabBarHeight = 50
+    this.setData({ scrollHeight: (sysInfo.windowHeight - tabBarHeight) + 'px' })
+
     this._syncCb = () => {
       this.loadCategories()
       this.loadSettings()

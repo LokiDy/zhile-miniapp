@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「执物」用户隐私保护协议</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      line-height: 1.8;
+      padding: 20px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #eee;
+    }
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+    .header .date {
+      font-size: 14px;
+      color: #999;
+    }
+    .section {
+      margin-bottom: 28px;
+    }
+    .section h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #4CAF50;
+      margin-bottom: 12px;
+      padding-left: 12px;
+      border-left: 3px solid #4CAF50;
+    }
+    .section p {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 8px;
+    }
+    .section ol {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    .section ol li {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+    .section ol li strong {
+      color: #333;
+    }
+    .note {
+      margin-top: 32px;
+      padding: 16px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>「执物」用户隐私保护协议</h1>
+      <div class="date">最后更新日期：2026-08-03</div>
+    </div>
+
+    <div class="section">
+      <h2>一、前言</h2>
+      <p>「执物」（以下简称"本小程序"）是一款个人资产日均成本追踪工具。我们高度重视用户隐私保护。本协议说明本小程序如何收集、使用和保护您的个人信息。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、信息收集范围</h2>
+      <p>本小程序遵循"最小必要"原则，仅收集实现功能所必需的信息：</p>
+      <ol>
+        <li><strong>用户主动输入的资产数据</strong>
+          <ul style="padding-left:20px;margin-top:4px;list-style-type:disc;">
+            <li>包括：物品名称、价格、购买日期、分类、备注、图标等</li>
+            <li>用途：用于计算日均成本、生成趋势统计图表</li>
+            <li>存储：本地缓存（wx.storage）+ 微信云开发数据库</li>
+          </ul>
+        </li>
+        <li><strong>用户偏好设置</strong>
+          <ul style="padding-left:20px;margin-top:4px;list-style-type:disc;">
+            <li>包括：千分位显示偏好、小数位数偏好、排序偏好</li>
+            <li>用途：个性化数据显示格式</li>
+            <li>存储：本地缓存 + 云开发数据库</li>
+          </ul>
+        </li>
+        <li><strong>用户创建的分类信息</strong>
+          <ul style="padding-left:20px;margin-top:4px;list-style-type:disc;">
+            <li>包括：分类名称、分类图标</li>
+            <li>用途：资产分类管理</li>
+            <li>存储：本地缓存 + 云开发数据库</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>三、信息存储与安全</h2>
+      <ol>
+        <li>本地存储：数据存储在微信小程序本地缓存中，卸载小程序后自动清除。</li>
+        <li>云端存储：数据通过微信云开发存储，以用户 openid 自动隔离，仅创建者可读写，其他用户无法访问。</li>
+        <li>本小程序不收集用户设备信息、位置信息、通讯录等敏感信息。</li>
+        <li>本小程序不接入任何第三方SDK。</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>四、信息使用</h2>
+      <p>收集的信息仅用于：</p>
+      <ol>
+        <li>计算和展示资产日均成本</li>
+        <li>生成趋势统计图表</li>
+        <li>多端数据同步</li>
+        <li>个性化显示设置</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>五、用户权利</h2>
+      <ol>
+        <li>您可随时在小程序内删除任意资产、心愿、分类数据。</li>
+        <li>您可通过卸载小程序清除本地缓存数据。</li>
+        <li>您可通过微信「设置-隐私-授权管理」管理小程序权限。</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>六、信息披露</h2>
+      <p>本小程序不会向任何第三方披露您的个人信息，法律另有规定的除外。</p>
+    </div>
+
+    <div class="section">
+      <h2>七、联系我们</h2>
+      <p>如有任何隐私相关问题，请通过小程序内「设置-反馈」联系我们。</p>
+    </div>
+
+    <div class="note">
+      注：本协议将根据业务调整和法律法规要求不时更新。
+    </div>
+  </div>
+</body>
+</html>

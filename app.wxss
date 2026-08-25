@@ -86,6 +86,16 @@ page {
   -webkit-font-smoothing: antialiased;
 }
 
+/* 隐藏全局滚动条（页面级 + scroll-view 组件） */
+page ::-webkit-scrollbar,
+scroll-view ::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  color: transparent !important;
+}
+
 /* ═══════════ RESET ═══════════ */
 view, text, image, navigator, swiper, scroll-view {
   box-sizing: border-box;
@@ -313,7 +323,7 @@ view, text, image, navigator, swiper, scroll-view {
 .fab-add {
   position: fixed;
   right: var(--sp5);
-  bottom: var(--sp10);
+  bottom: calc(70px + env(safe-area-inset-bottom));
   height: 48px;
   padding: 0 var(--sp5);
   border-radius: var(--r-pill);

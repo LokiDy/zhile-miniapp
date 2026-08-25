@@ -1,4 +1,5 @@
 {
   "usingComponents": {},
-  "navigationBarTitleText": "值千金"
+  "navigationBarTitleText": "执物",
+  "disableScroll": true
 }

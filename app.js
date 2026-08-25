@@ -6,7 +6,7 @@ App({
     // 初始化云开发
     if (wx.cloud) {
       try {
-        wx.cloud.init({ env: 'your-cloud-env-id', traceUser: false })
+        wx.cloud.init({ env: 'cloud1-d4gydx64n7e97444c', traceUser: false })
         this.cloudReady = true
       } catch (e) {
         console.warn('云开发初始化失败，使用本地存储模式', e)
@@ -315,37 +315,102 @@ App({
     try {
       const migrated = wx.getStorageSync('zhile_cloud_migrated')
       if (!migrated) {
-        await this.migrateLocalToCloud()
+        // 首次使用：判断云端是否已有数据
+        const hasData = await cloud.hasCloudData()
+        if (hasData) {
+          // 云端已有数据（其他设备上传），拉取并合并到本地
+          console.log('[同步] 首次使用，云端已有数据，拉取中...')
+          await this._fetchAndMergeCloudData()
+        } else {
+          // 云端无数据，上传本地数据
+          console.log('[同步] 首次使用，云端无数据，上传本地数据...')
+          await this.migrateLocalToCloud()
+        }
         wx.setStorageSync('zhile_cloud_migrated', true)
         this._notifySyncDone()
-        return // 首次迁移后本地已是最新，无需再拉
+        return
       }
 
-      // 拉取云端最新数据
-      const [cloudAssets, cloudWishes, cloudCategories, cloudSettings] = await Promise.all([
-        cloud.getAll(cloud.COLLECTIONS.ASSETS),
-        cloud.getAll(cloud.COLLECTIONS.WISHES),
-        cloud.getAll(cloud.COLLECTIONS.CATEGORIES),
-        cloud.getSettings()
-      ])
-
-      // 合并云端数据到本地（以 updatedAt 为准）
-      this.globalData.assets = this._mergeCloudData(this.globalData.assets, cloudAssets)
-      this.globalData.wishes = this._mergeCloudData(this.globalData.wishes, cloudWishes)
-      if (cloudCategories.length > 0) {
-        this.globalData.categories = this._mergeCloudData(this.globalData.categories, cloudCategories)
-      }
-      if (cloudSettings) {
-        // 剥离云数据库元字段，只保留业务字段
-        const { _id, _openid, ...settingsData } = cloudSettings
-        this.globalData.settings = settingsData
-      }
-
-      this.saveLocalData()
-      this.computeStatusCounts()
+      // 非首次：拉取云端最新数据并合并
+      console.log('[同步] 拉取云端最新数据...')
+      await this._fetchAndMergeCloudData()
       this._notifySyncDone()
     } catch (e) {
       console.error('云端同步失败，使用本地数据', e)
+    }
+  },
+
+  // 拉取云端数据并合并到本地（以云端为准，云端删除的本地也删除）
+  async _fetchAndMergeCloudData() {
+    const [cloudAssets, cloudWishes, cloudCategories, cloudSettings] = await Promise.all([
+      cloud.getAll(cloud.COLLECTIONS.ASSETS),
+      cloud.getAll(cloud.COLLECTIONS.WISHES),
+      cloud.getAll(cloud.COLLECTIONS.CATEGORIES),
+      cloud.getSettings()
+    ])
+
+    console.log('[同步] 云端数据量:', {
+      assets: cloudAssets.length,
+      wishes: cloudWishes.length,
+      categories: cloudCategories.length,
+      hasSettings: !!cloudSettings
+    })
+
+    // 合并云端数据到本地（以云端为准：增、改、删都同步）
+    // 云端有数据时以云端为准做全量同步（含删除）；云端为空时保留本地（避免首次迁移误判）
+    this.globalData.assets = this._mergeCloudData(this.globalData.assets, cloudAssets, cloudAssets.length > 0)
+    this.globalData.wishes = this._mergeCloudData(this.globalData.wishes, cloudWishes, cloudWishes.length > 0)
+    if (cloudCategories.length > 0) {
+      this.globalData.categories = this._mergeCloudData(this.globalData.categories, cloudCategories, true)
+    }
+    if (cloudSettings) {
+      const { _id, _openid, ...settingsData } = cloudSettings
+      this.globalData.settings = settingsData
+    }
+
+    this.saveLocalData()
+    this.computeStatusCounts()
+
+    // 补传：本地有但云端缺失的数据（解决 fire-and-forget 丢失问题）
+    // 注意：以云端为准模式下，补传仅用于修复云端数据丢失，不会恢复已删除的数据
+    this._backfillMissing(cloud.COLLECTIONS.ASSETS, this.globalData.assets, cloudAssets)
+    this._backfillMissing(cloud.COLLECTIONS.WISHES, this.globalData.wishes, cloudWishes)
+    this._backfillMissing(cloud.COLLECTIONS.CATEGORIES, this.globalData.categories, cloudCategories)
+  },
+
+  // 补传本地有但云端缺失的数据
+  _backfillMissing(collection, localArr, cloudArr) {
+    const cloudIds = new Set(cloudArr.map(item => item.id))
+    let missing = 0
+    localArr.forEach(item => {
+      if (!cloudIds.has(item.id)) {
+        missing++
+        console.log('[补传] 上传缺失数据:', collection, item.id, item.name || '')
+        this._cloudAdd(collection, item)
+      }
+    })
+    if (missing > 0) {
+      console.log(`[补传] ${collection} 补传 ${missing} 条`)
+    }
+  },
+
+  // 手动触发重新同步（设置页调用）
+  async manualSync() {
+    if (!this.cloudReady) {
+      return { success: false, message: '云开发未就绪' }
+    }
+    try {
+      // 清除迁移标记，强制重新走首次同步逻辑
+      wx.removeStorageSync('zhile_cloud_migrated')
+      await this.syncFromCloud()
+      const { assets, wishes, categories } = this.globalData
+      return {
+        success: true,
+        message: `同步完成：${assets.length} 件资产、${wishes.length} 个心愿、${categories.length} 个分类`
+      }
+    } catch (e) {
+      console.error('手动同步失败', e)
+      return { success: false, message: '同步失败: ' + (e.message || e) }
     }
   },
 
@@ -379,8 +444,10 @@ App({
     }
   },
 
-  // 合并本地与云端数据（以 updatedAt 时间戳为准，取较新者）
-  _mergeCloudData(localArr, cloudArr) {
+  // 合并本地与云端数据
+  // cloudHasData=true 时以云端为准：云端没有的，本地也删除（增删改全同步）
+  // cloudHasData=false 时仅做增量合并（用于首次迁移云端无数据的场景，避免误删）
+  _mergeCloudData(localArr, cloudArr, cloudHasData) {
     const merged = {}
     // 先放本地
     localArr.forEach(item => { merged[item.id] = item })
@@ -399,6 +466,15 @@ App({
       }
       // 否则保留本地（本地较新）
     })
+    // 以云端为准：本地有但云端没有的，删除
+    if (cloudHasData) {
+      const cloudIds = new Set(cloudArr.map(item => item.id))
+      Object.keys(merged).forEach(id => {
+        if (!cloudIds.has(id)) {
+          delete merged[id]
+        }
+      })
+    }
     // 保持原有排序（createdAt 降序）
     return Object.values(merged).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
   },

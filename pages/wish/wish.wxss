@@ -1,5 +1,16 @@
 /* ═══════════ WISH PAGE ═══════════ */
 
+.wish-wrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.page-wish {
+  height: 100%;
+  width: 100%;
+}
+
 /* Summary Card */
 .wish-summary {
   margin: var(--sp3) var(--sp4) var(--sp4);

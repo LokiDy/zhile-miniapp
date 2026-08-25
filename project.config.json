@@ -1,8 +1,8 @@
 {
   "miniprogramRoot": "./",
   "projectname": "zhile",
-  "description": "值千金 - 资产价值管理",
-  "appid": "your-appid-here",
+  "description": "执物 - 资产价值管理",
+  "appid": "wx9ea868d57747dd9a",
   "setting": {
     "urlCheck": false,
     "es6": true,

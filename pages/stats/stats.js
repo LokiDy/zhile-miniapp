@@ -7,6 +7,7 @@ const CAT_COLORS = ['#4CAF50', '#06B6D4', '#FF9800', '#9C27B0', '#E91E63', '#00B
 
 Page({
   data: {
+    scrollHeight: '100vh',
     activeTab: 'trends',
     timeFilter: 'all',
     // Trend page
@@ -59,6 +60,9 @@ Page({
   },
 
   onLoad() {
+    const sysInfo = wx.getSystemInfoSync()
+    const tabBarHeight = 50
+    this.setData({ scrollHeight: (sysInfo.windowHeight - tabBarHeight) + 'px' })
     this._syncCb = () => {
       this.computeTrendData()
       this.computeInsightData()

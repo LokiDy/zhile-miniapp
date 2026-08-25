@@ -71,7 +71,7 @@
 
     <!-- 分类下拉面板 -->
     <view class="cat-dropdown {{showCatDropdown ? 'show' : ''}}" catchtap="toggleCatDropdown">
-      <scroll-view class="cat-dropdown-scroll" scroll-y>
+      <scroll-view class="cat-dropdown-scroll" scroll-y enhanced="{{true}}" show-scrollbar="{{false}}">
         <view
           class="cat-dropdown-item {{cat && cat.name === item.name ? 'active' : ''}}"
           wx:for="{{categories}}"
@@ -280,7 +280,7 @@
     <view class="preview-bar-track">
       <view class="preview-bar-fill" style="width: {{previewBarPct}}%;"></view>
     </view>
-    <text class="preview-hint">成本越低，越"值千金"</text>
+    <text class="preview-hint">成本越低，越"值"</text>
   </view>
 
   <!-- 底部占位 -->
@@ -299,7 +299,7 @@
     </view>
 
     <!-- Emoji 分类 Tab -->
-    <scroll-view class="emoji-cat-tabs" scroll-x enable-flex>
+    <scroll-view class="emoji-cat-tabs" scroll-x enable-flex enhanced="{{true}}" show-scrollbar="{{false}}">
       <view
         class="emoji-cat-tab {{emojiCatIndex === index ? 'active' : ''}}"
         wx:for="{{emojiCategories}}"
@@ -312,7 +312,7 @@
     </scroll-view>
 
     <!-- Emoji 网格 -->
-    <scroll-view class="emoji-grid-scroll" scroll-y>
+    <scroll-view class="emoji-grid-scroll" scroll-y enhanced="{{true}}" show-scrollbar="{{false}}">
       <view class="emoji-grid">
         <view
           class="emoji-item {{icon === item ? 'active' : ''}}"

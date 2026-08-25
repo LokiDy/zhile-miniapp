@@ -1,4 +1,5 @@
-<view class="page-home">
+<view class="home-wrapper" style="height:{{scrollHeight}};">
+  <scroll-view class="page-home" scroll-y enhanced="{{true}}" show-scrollbar="{{false}}">
   <!-- Summary Card -->
   <view class="summary-card">
     <view class="summary-header">
@@ -44,7 +45,7 @@
   </view>
 
   <!-- Category Tabs -->
-  <scroll-view class="cat-tabs" scroll-x enable-flex>
+  <scroll-view class="cat-tabs" scroll-x enable-flex enhanced="{{true}}" show-scrollbar="{{false}}">
     <view class="cat-tab {{currentCat === 'all' ? 'active' : ''}}" bindtap="selectCat" data-cat="all">全部</view>
     <view class="cat-tab {{currentCat === item.name ? 'active' : ''}}" wx:for="{{categories}}" wx:key="name" bindtap="selectCat" data-cat="{{item.name}}">{{item.name}}</view>
     <view class="cat-tab {{currentCat === '未分类' ? 'active' : ''}}" bindtap="selectCat" data-cat="未分类">未分类</view>
@@ -52,15 +53,15 @@
 
   <!-- Status Pills -->
   <view class="status-filter-row">
-    <scroll-view class="status-pills" scroll-x enable-flex>
+    <scroll-view class="status-pills" scroll-x enable-flex enhanced="{{true}}" show-scrollbar="{{false}}">
       <view class="status-pill {{currentStatus === 'all' ? 'active' : ''}}" bindtap="selectStatus" data-status="all">全部</view>
       <view class="status-pill {{currentStatus === 'active' ? 'active' : ''}}" bindtap="selectStatus" data-status="active">服役中</view>
       <view class="status-pill {{currentStatus === 'retired' ? 'active' : ''}}" bindtap="selectStatus" data-status="retired">已退役</view>
       <view class="status-pill {{currentStatus === 'sold' ? 'active' : ''}}" bindtap="selectStatus" data-status="sold">已卖出</view>
     </scroll-view>
     <view class="filter-icons">
-      <view class="filter-icon-btn" bindtap="showSort">
-        <text class="sort-icon">↕</text>
+      <view class="sort-btn" bindtap="showSort">
+        <text class="sort-btn-icon">⇅</text>
       </view>
     </view>
   </view>
@@ -144,8 +145,10 @@
     </view>
   </view>
 
+  </scroll-view>
+
   <!-- 浮动添加按钮 -->
-  <view class="fab-add safe-bottom" bindtap="goAdd">
+  <view class="fab-add" bindtap="goAdd">
     <view class="fab-icon"></view>
     <text class="fab-text">添加物品</text>
   </view>

@@ -24,6 +24,7 @@ Page({
     filteredAssets: [],
     categories: [],
     showSortPanel: false,
+    scrollHeight: '100vh',
     summary: {
       totalCount: 0,
       totalValue: 0,
@@ -39,6 +40,10 @@ Page({
   }, loadSortPrefs()),
 
   onLoad() {
+    // 计算 scroll-view 高度（扣除 tabbar）
+    const sysInfo = wx.getSystemInfoSync()
+    const tabBarHeight = 50 // tabBar 约 50px
+    this.setData({ scrollHeight: (sysInfo.windowHeight - tabBarHeight) + 'px' })
     this.refreshData()
     this._syncCb = () => this.refreshData()
     app.onCloudSyncDone(this._syncCb)

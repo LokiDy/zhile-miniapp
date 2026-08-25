@@ -1,5 +1,5 @@
 <!--pages/settings/settings.wxml-->
-<view class="settings-page">
+<scroll-view class="settings-page" scroll-y enhanced="{{true}}" show-scrollbar="{{false}}" style="height:{{scrollHeight}};">
 
   <!-- 分类管理 -->
   <view class="section-label">分类管理</view>
@@ -110,7 +110,7 @@
         <image class="feedback-qr-img" src="/assets/微信二维码.jpg" mode="aspectFit"></image>
       </view>
       <view class="feedback-info">
-        <text class="feedback-info-item">感谢使用「值千金」！</text>
+        <text class="feedback-info-item">感谢使用「执物」！</text>
         <text class="feedback-info-item">如有问题或建议，欢迎联系：</text>
         <text class="feedback-info-contact">微信号：_dy1204</text>
         <text class="feedback-info-contact">邮箱：oakyue@outlook.com</text>
@@ -120,4 +120,4 @@
 
   <!-- 底部安全区域 -->
   <view class="safe-bottom" style="height: 40px;"></view>
-</view>
+</scroll-view>

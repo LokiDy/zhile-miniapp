@@ -8,10 +8,14 @@ Page({
     showAddForm: false,
     newWishName: '',
     newWishPrice: '',
-    totalValue: '¥0'
+    totalValue: '¥0',
+    scrollHeight: '100vh'
   },
 
   onLoad() {
+    const sysInfo = wx.getSystemInfoSync()
+    const tabBarHeight = 50
+    this.setData({ scrollHeight: (sysInfo.windowHeight - tabBarHeight) + 'px' })
     this._syncCb = () => this.loadWishes()
     app.onCloudSyncDone(this._syncCb)
   },

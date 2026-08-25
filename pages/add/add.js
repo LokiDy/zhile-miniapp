@@ -373,7 +373,7 @@ Page({
       unit = '/次'
     }
 
-    // 进度条: 价格越高越"值千金"的指标 (成本越低越好)
+    // 进度条: 价格越高越"值"的指标 (成本越低越好)
     const barPct = Math.min(100, Math.max(0, 100 - (dailyCost / (price * 0.01)) * 100))
 
     this.setData({

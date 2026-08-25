@@ -1,6 +1,16 @@
 /* ═══════════ INDEX PAGE (首页) ═══════════ */
 
-/* Header */
+.home-wrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.page-home {
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
 .home-header {
   padding: var(--sp4) var(--sp4) var(--sp3);
   background: var(--bg);
@@ -195,21 +205,27 @@
   display: flex;
   gap: var(--sp1);
   flex-shrink: 0;
+  margin-left: var(--sp2);
 }
-.filter-icon-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--r-sm);
+.sort-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--n400);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  box-shadow: var(--sh-xs);
+  transition: all 0.2s;
 }
-.filter-icon-btn:active {
+.sort-btn:active {
+  transform: scale(0.95);
   background: var(--n50);
 }
-.sort-icon {
-  font-size: var(--fs-lg);
+.sort-btn-icon {
+  font-size: var(--fs-md);
+  color: var(--n500);
+  line-height: 1;
 }
 
 /* Asset Grid */
@@ -217,13 +233,11 @@
   display: flex;
   flex-wrap: wrap;
   padding: var(--sp3) var(--sp4) var(--sp5);
-  margin-left: calc(var(--sp3) / -2);
-  margin-right: calc(var(--sp3) / -2);
+  gap: var(--sp3);
 }
 .asset-card {
-  width: calc(50% - var(--sp3));
-  margin: 0 calc(var(--sp3) / 2);
-  margin-bottom: var(--sp3);
+  width: calc(50% - var(--sp1_5));
+  margin-bottom: 0;
   box-sizing: border-box;
 }
 /* Empty State */
